@@ -546,8 +546,7 @@
             <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Import from your email</b> — forward a policy or card and add it in seconds.</span></li>
             <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Straight to your carrier</b> — each policy card links out to that company when you need them.</span></li>
           </ul>
-          <button class="btn btn-gold" type="button" id="walletSetupBtn">Ask us to set up your wallet</button>
-          <p style="margin-top:.8rem"><a class="btn btn-ghost" href="https://myinsurancefolder.com">Open the My Insurance wallet &rarr;</a></p>
+          <a class="btn btn-gold" id="walletSetupBtn" href="https://myinsurancefolder.com">Set up your wallet</a>
         </div>
         <div class="price-card">
           <div class="row"><span class="who">C Dopson Insurance Group customers</span><span class="amt">FREE</span></div>
@@ -1494,18 +1493,8 @@
   document.querySelectorAll('[data-open-app]').forEach(function(el){
     el.addEventListener('click', function(e){ e.preventDefault(); openApp(el.getAttribute('data-open-app')); });
   });
-  // Wallet setup: the button takes the visitor straight into the
-  // application as a callback request — the agency calls them back and
-  // sets the wallet up with them.
-  document.getElementById('walletSetupBtn').addEventListener('click', function(){
-    selectedType = 'Request a callback';
-    document.querySelectorAll('.qtype').forEach(function(x){
-      x.classList.toggle('chosen', x.getAttribute('data-qtype') === 'Request a callback');
-    });
-    var msgEl = document.getElementById('qMsg');
-    if (!msgEl.value.trim()) msgEl.value = 'Please set up my My Insurance wallet.';
-    openApp('Request a callback');
-  });
+  // Wallet setup: the gold button in the vault section is a plain link
+  // straight to myinsurancefolder.com — no application, no callback form.
 
   document.getElementById('voiceToggle').addEventListener('click', function(){
     voiceOn = !voiceOn;

@@ -1,0 +1,2235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Insurance Universe — Business, Auto &amp; Home Insurance in Darby, PA</title>
+<meta name="description" content="Insurance Universe is the public home of C Dopson Insurance Group of Darby, Pennsylvania. Get a quote for business, auto, and home insurance, and keep every policy in one place with the My Insurance wallet." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]), a.btn { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --navy-950:#050f2b;
+    --navy-900:#081a44;
+    --navy-850:#0a234e;
+    --navy-800:#0e2c5f;
+    --gold:#e9c35c;
+    --gold-bright:#ffd97a;
+    --gold-deep:#c99b2f;
+    --ink:#101a33;
+    --paper:#f2f4f9;
+    --paper-card:#ffffff;
+    --muted-light:#5a6a8c;
+    --line-light:#d9dfea;
+    --on-navy:#eef1fb;
+    --on-navy-muted:#b9c4e2;
+    --radius:18px;
+    --font:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#071233;
+      --paper-card:#0c1f4d;
+      --ink:#eef1fb;
+      --muted-light:#aebadd;
+      --line-light:#22366e;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;font-family:var(--font);background:var(--navy-950);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  /* ---------- Starfield ---------- */
+  #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 0%, #0d2a5e 0%, #081a44 42%, #040b24 100%)}
+
+  /* ---------- Planet Earth — the destination ---------- */
+  #earthWrap{position:fixed;left:50%;top:47%;width:min(120vmin,1080px);aspect-ratio:1/1;z-index:0;pointer-events:none;transform:translate(-50%,-52%) scale(.9);animation:earthApproach 26s ease-in-out infinite alternate}
+  @keyframes earthApproach{from{transform:translate(-50%,-52%) scale(.9)}to{transform:translate(-50%,-52%) scale(1.05)}}
+  #earthBall{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(140,190,255,.22),0 0 110px rgba(80,140,255,.5),0 0 220px rgba(60,110,255,.28),0 34px 90px rgba(0,0,0,.55);transition:transform 1s ease}
+  body.warping #earthBall{transform:scale(1.13)}
+  #earthBall img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);animation:earthSpin 480s linear infinite}
+  @keyframes earthSpin{from{transform:scale(1.03) rotate(0deg)}to{transform:scale(1.03) rotate(360deg)}}
+  #earthBall::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -38px -26px 90px rgba(0,8,36,.5),inset 14px 12px 70px rgba(255,255,255,.07);pointer-events:none}
+
+  /* ---------- Passing planets — few and far between ---------- */
+  #passers{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .passer{position:absolute;left:0;border-radius:50%;overflow:hidden;opacity:0;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  .passer img{width:100%;height:100%;object-fit:cover}
+  .passer-mars{width:58px;height:58px;top:17%;animation:driftR 52s linear 5s infinite}
+  .passer-jupiter{width:84px;height:84px;top:64%;animation:driftL 68s linear 30s infinite}
+  .passer-saturn{width:158px;height:auto;top:9%;border-radius:0;overflow:visible;box-shadow:none;animation:driftR 86s linear 54s infinite}
+  .passer-saturn img{height:auto;mix-blend-mode:screen}
+  @keyframes driftR{0%{transform:translate3d(-20vw,0,0);opacity:0}5%{opacity:.95}50%{transform:translate3d(46vw,-3vh,0)}95%{opacity:.95}100%{transform:translate3d(118vw,-6vh,0);opacity:0}}
+  @keyframes driftL{0%{transform:translate3d(118vw,0,0);opacity:0}5%{opacity:.9}50%{transform:translate3d(52vw,2.5vh,0)}95%{opacity:.9}100%{transform:translate3d(-20vw,5vh,0);opacity:0}}
+  body.motion-paused #earthWrap,body.motion-paused #earthBall img,body.motion-paused .passer{animation-play-state:paused}
+  @media (prefers-reduced-motion: reduce){
+    #earthWrap{animation:none;transform:translate(-50%,-52%) scale(1)}
+    #earthBall img{animation:none}
+    .passer{display:none}
+  }
+  #warpFlash{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%, rgba(255,236,180,.95) 0%, rgba(233,195,92,.45) 26%, rgba(233,195,92,0) 62%);transition:opacity .18s ease}
+  #warpFlash.on{opacity:1}
+  #warpCaption{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:41;pointer-events:none;opacity:0;font-family:var(--mono);letter-spacing:.32em;text-transform:uppercase;font-size:.8rem;color:var(--gold-bright);text-shadow:0 0 18px rgba(233,195,92,.8);transition:opacity .25s ease;white-space:nowrap}
+  #warpCaption.on{opacity:1}
+  .page{position:relative;z-index:1}
+
+  /* ---------- Nav ---------- */
+  .nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,15,43,.78);border-bottom:1px solid rgba(233,195,92,.22)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:.65rem 1.1rem;display:flex;align-items:center;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:#fff;min-height:2.75rem}
+  .brand img{width:42px;height:42px;border-radius:10px}
+  .brand .bname{font-weight:800;letter-spacing:.04em;font-size:1.02rem;line-height:1.05;text-transform:uppercase}
+  .brand .bname span{color:var(--gold)}
+  .brand .bsub{font-family:var(--mono);font-size:.58rem;letter-spacing:.24em;color:var(--on-navy-muted);text-transform:uppercase;margin-top:.15rem}
+  .nav-links{margin-left:auto;display:flex;align-items:center;gap:.25rem}
+  .nav-links a.nl{color:var(--on-navy);text-decoration:none;font-weight:600;font-size:.92rem;padding:.55rem .7rem;border-radius:10px;display:inline-flex;align-items:center}
+  .nav-links a.nl:hover{background:rgba(255,255,255,.08);color:#fff}
+  @media (max-width:760px){ .nav-links a.nl{display:none} }
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:1px solid transparent;cursor:pointer;padding:.72rem 1.35rem;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;font-family:var(--font)}
+  .btn-gold{background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));color:#231a02;box-shadow:0 6px 22px rgba(233,195,92,.35)}
+  .btn-gold:hover{transform:translateY(-1px);box-shadow:0 10px 28px rgba(233,195,92,.45)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.13)}
+  .btn-navy{background:var(--navy-850);color:#fff}
+  .btn-navy:hover{background:var(--navy-800)}
+  .btn-small{padding:.55rem 1.05rem;font-size:.92rem}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;color:#fff;text-align:center;padding:4.2rem 1.25rem 4.6rem;overflow:hidden;min-height:min(94vh,900px);display:flex;align-items:center;justify-content:center}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 72% 62% at 50% 44%, rgba(4,11,36,.45), rgba(4,11,36,0) 72%);pointer-events:none}
+  .hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:2}
+  .hero-logo{width:132px;height:132px;margin:0 auto 1.4rem;border-radius:28px;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 1px rgba(233,195,92,.35),0 0 60px rgba(233,195,92,.18)}
+  .hero h1{font-size:clamp(2.5rem,7.2vw,4.4rem);line-height:.98;margin:0 0 1rem;font-weight:900;letter-spacing:-.015em;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+  .hero h1 .gold{color:var(--gold);background:linear-gradient(180deg,var(--gold-bright),var(--gold-deep));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p.lede{font-size:clamp(1.05rem,2.6vw,1.3rem);line-height:1.55;color:var(--on-navy);max-width:640px;margin:0 auto 2rem;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  .hero-ctas{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+  .hero-ctas .btn{font-size:1.05rem;padding:.9rem 1.7rem}
+  .hero-facts{margin:2.4rem auto 0;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-muted)}
+  .hero-facts span{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.45rem .8rem;background:rgba(5,15,43,.45)}
+  .hero-facts b{color:var(--gold-bright);font-weight:600}
+  .warp-hint{margin-top:1.1rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(185,196,226,.85)}
+
+  /* ---------- Sections on paper ---------- */
+  .sheet{background:var(--paper);border-radius:34px 34px 0 0;position:relative}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+  section.block{padding:3.6rem 0 0}
+  .sec-head{max-width:720px;margin-bottom:1.8rem}
+  .sec-head h2{font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.08;margin:0 0 .6rem;font-weight:800;letter-spacing:-.01em}
+  .sec-head p{margin:0;font-size:1.05rem;line-height:1.6;color:var(--muted-light)}
+  .mono-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:.7rem;display:block}
+  @media (prefers-color-scheme: dark){ .mono-tag{color:var(--gold)} }
+
+  .cov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  @media (max-width:900px){ .cov-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:560px){ .cov-grid{grid-template-columns:1fr} }
+  .cov{background:var(--paper-card);border:1px solid var(--line-light);border-radius:var(--radius);padding:1.4rem 1.35rem}
+  .cov .ic{width:46px;height:46px;border-radius:13px;background:var(--navy-850);display:flex;align-items:center;justify-content:center;margin-bottom:.9rem}
+  .cov .ic svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .cov h3{margin:0 0 .45rem;font-size:1.12rem;font-weight:750}
+  .cov p{margin:0;font-size:.95rem;line-height:1.55;color:var(--muted-light)}
+  .cov a{margin-top:.85rem;display:inline-flex;align-items:center;min-height:2rem;font-weight:700;font-size:.92rem;color:var(--navy-800);text-decoration:none}
+  @media (prefers-color-scheme: dark){ .cov a{color:var(--gold-bright)} }
+  .cov a:hover{text-decoration:underline}
+  /* Coverage cards: one big solid application button per card — it
+     opens the quote application. The coverage details stay one tap
+     away as a plain text link underneath, not a competing button. */
+  .cov-actions{margin-top:1rem;display:grid;gap:.35rem}
+  .cov-start{width:100%;min-height:3.3rem;font-size:1rem;padding:.85rem 1.1rem;box-shadow:0 8px 20px rgba(8,26,68,.28)}
+  .cov-start:active{transform:translateY(1px)}
+  .cov-info-link{background:none;border:none;padding:.45rem .2rem;font-family:var(--font);font-size:.9rem;font-weight:650;color:var(--navy-800);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;min-height:2.4rem}
+  @media (prefers-color-scheme: dark){ .cov-info-link{color:var(--gold-bright)} }
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:step}
+  @media (max-width:820px){ .steps{grid-template-columns:1fr} }
+  .step{border-top:3px solid var(--gold);padding:1.1rem .2rem 0}
+  .step .num{font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;color:var(--gold-deep);font-weight:600}
+  @media (prefers-color-scheme: dark){ .step .num{color:var(--gold)} }
+  .step h3{margin:.45rem 0 .45rem;font-size:1.15rem;font-weight:750}
+  .step p{margin:0;font-size:.97rem;line-height:1.6;color:var(--muted-light)}
+
+  /* ---------- Quote panel ---------- */
+  .quote-panel{background:linear-gradient(160deg,var(--navy-800),var(--navy-950));color:#fff;border-radius:26px;padding:2rem;position:relative;overflow:hidden}
+  .quote-panel h2{margin:0 0 .5rem;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800}
+  .quote-panel>p{margin:0 0 1.4rem;color:var(--on-navy-muted);line-height:1.6;max-width:620px}
+  .quote-types{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.4rem}
+  @media (max-width:640px){ .quote-types{grid-template-columns:1fr 1fr} }
+  /* These are application launchers, not tabs: solid, raised, with an
+     arrow — tapping one opens that application right away. */
+  .qtype{border:1px solid rgba(233,195,92,.45);background:rgba(255,255,255,.13);color:#fff;border-radius:14px;padding:.8rem .95rem;font-weight:750;font-size:.98rem;cursor:pointer;font-family:var(--font);min-height:3.6rem;box-shadow:0 6px 16px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:space-between;gap:.5rem;text-align:left}
+  .qtype::after{content:"→";color:var(--gold-bright);font-weight:800}
+  .qtype:hover{background:rgba(255,255,255,.22)}
+  .qtype:active{transform:translateY(1px)}
+  .qtype.chosen{background:var(--gold);border-color:var(--gold);color:#231a02}
+  .qtype.chosen::after{color:#231a02}
+  .qform{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  @media (max-width:640px){ .qform{grid-template-columns:1fr} }
+  .qform label{display:block;font-size:.85rem;font-weight:650;margin-bottom:.35rem;color:var(--on-navy)}
+  .qform input,.qform textarea,.qform select{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff;padding:.75rem .85rem;font-family:var(--font);font-size:1rem;min-height:2.9rem}
+  .qform textarea{min-height:5.2rem;resize:vertical}
+  .qform input::placeholder,.qform textarea::placeholder{color:rgba(185,196,226,.7)}
+  .qform .full{grid-column:1/-1}
+  .qform select option{color:#101a33}
+  .qnote{font-size:.85rem;color:var(--on-navy-muted);line-height:1.5;margin-top:.9rem}
+  .qstatus{margin-top:1rem;font-weight:650;color:var(--gold-bright);min-height:1.4em}
+  .qwallet{margin-top:.6rem;border:1px solid rgba(233,195,92,.55);background:rgba(233,195,92,.1);border-radius:14px;padding:.85rem 1rem;line-height:1.55;color:var(--on-navy)}
+  .qwallet a{color:var(--gold-bright);font-weight:700}
+  .sound-btn{display:inline-flex;align-items:center;gap:.45rem}
+  .sound-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .sound-btn .waves{transition:opacity .15s ease}
+  .sound-btn[aria-pressed="false"] .waves{opacity:.25}
+  .sound-btn[aria-pressed="false"] .slash{display:block}
+  .sound-btn .slash{display:none}
+
+  /* ---------- Vault band ---------- */
+  .vault{margin-top:3.6rem;background:linear-gradient(150deg,#12306e,#050f2b 70%);color:#fff;position:relative;overflow:hidden}
+  .vault .wrap{padding-top:3.4rem;padding-bottom:3.4rem;display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center}
+  @media (max-width:820px){ .vault .wrap{grid-template-columns:1fr} }
+  .vault h2{font-size:clamp(1.8rem,4.6vw,2.6rem);margin:0 0 .7rem;line-height:1.05;font-weight:850}
+  .vault h2 .gold{color:var(--gold)}
+  .vault p{color:var(--on-navy-muted);line-height:1.65;margin:0 0 1.2rem;max-width:540px}
+  .vault ul{list-style:none;margin:0 0 1.6rem;padding:0;display:grid;gap:.55rem}
+  .vault li{display:flex;gap:.6rem;align-items:flex-start;line-height:1.5;color:var(--on-navy)}
+  .vault li svg{flex:none;width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:.15rem}
+  .price-card{background:rgba(255,255,255,.06);border:1px solid rgba(233,195,92,.4);border-radius:22px;padding:1.6rem}
+  .price-card .row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.85rem 0;border-bottom:1px dashed rgba(255,255,255,.2)}
+  .price-card .row:last-of-type{border-bottom:none}
+  .price-card .who{font-weight:650}
+  .price-card .amt{font-family:var(--mono);font-size:1.25rem;color:var(--gold-bright);white-space:nowrap}
+  .price-card .amt small{font-size:.72rem;color:var(--on-navy-muted);letter-spacing:.08em}
+  .price-card p{font-size:.88rem;margin:.9rem 0 1.2rem}
+
+  /* ---------- About / contact ---------- */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;padding-bottom:3.8rem}
+  @media (max-width:820px){ .about-grid{grid-template-columns:1fr} }
+  .about-grid h2{font-size:clamp(1.7rem,4.4vw,2.3rem);margin:0 0 .7rem;font-weight:800;line-height:1.1}
+  .about-grid p{line-height:1.65;color:var(--muted-light);margin:0 0 1rem}
+  .contact-card{background:var(--paper-card);border:1px solid var(--line-light);border-radius:var(--radius);padding:1.5rem}
+  .contact-card h3{margin:0 0 1rem;font-size:1.05rem;font-weight:750}
+  .contact-card dl{margin:0;display:grid;gap:.85rem}
+  .contact-card dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:600}
+  @media (prefers-color-scheme: dark){ .contact-card dt{color:var(--gold)} }
+  .contact-card dd{margin:.2rem 0 0;font-weight:600;line-height:1.45}
+  .contact-card dd a{color:var(--navy-800)}
+  @media (prefers-color-scheme: dark){ .contact-card dd a{color:var(--gold-bright)} }
+
+  footer{background:var(--navy-950);color:var(--on-navy-muted);position:relative}
+  footer .wrap{padding-top:2.2rem;padding-bottom:2.4rem;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer .fbrand{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.9rem}
+  footer .fbrand img{width:34px;height:34px;border-radius:8px}
+  footer p{margin:0;font-size:.85rem;line-height:1.6;max-width:560px}
+  footer button{background:none;border:1px solid rgba(255,255,255,.3);color:var(--on-navy);border-radius:999px;padding:.5rem .95rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;min-height:2.5rem}
+  footer button:hover{background:rgba(255,255,255,.08)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+  /* ---------- Guided application ---------- */
+  .app-overlay{position:fixed;inset:0;z-index:60;background:rgba(3,8,26,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:1rem .8rem calc(1rem + max(env(safe-area-inset-bottom,0px),0px))}
+  .app-overlay.open{display:flex}
+  .app-card{background:var(--paper);color:var(--ink);width:min(860px,100%);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);margin:auto 0}
+  .app-top{background:linear-gradient(150deg,var(--navy-800),var(--navy-950));color:#fff;padding:1.2rem 1.4rem 1.1rem;position:relative}
+  .app-top h2{margin:0 2.6rem .3rem 0;font-size:clamp(1.35rem,4vw,1.8rem);font-weight:850;line-height:1.1}
+  .app-top p{margin:0;color:var(--on-navy-muted);line-height:1.5;font-size:.95rem;max-width:600px}
+  .app-close{position:absolute;top:.9rem;right:.9rem;width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:1.25rem;cursor:pointer;line-height:1}
+  .app-progress{height:8px;background:rgba(255,255,255,.18);border-radius:99px;margin-top:1rem;overflow:hidden}
+  .app-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-bright));border-radius:99px;transition:width .35s ease}
+  .app-progress-label{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-bright);margin-top:.5rem;display:block}
+  .app-body{padding:1.3rem 1.4rem 1.5rem}
+  @media (max-width:560px){ .app-body{padding:1.1rem 1rem 1.3rem} .app-top{padding:1.05rem 1rem 1rem} }
+  .assistant{display:flex;gap:.85rem;align-items:flex-start;background:var(--paper-card);border:1px solid var(--line-light);border-radius:16px;padding:1rem;margin-bottom:1.2rem}
+  .assistant .avatar{flex:none;width:48px;height:48px;border-radius:50%;background:var(--navy-850);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:850;font-size:1.05rem;border:2px solid var(--gold)}
+  .assistant .who{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:.25rem}
+  @media (prefers-color-scheme: dark){ .assistant .who{color:var(--gold)} }
+  .assistant p{margin:0;line-height:1.6;font-size:.98rem}
+  .assistant-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+  .mini-btn{border:1px solid var(--line-light);background:var(--paper);color:var(--ink);border-radius:999px;padding:.5rem .85rem;font-weight:650;font-size:.85rem;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:.4rem;min-height:2.5rem}
+  .mini-btn:hover{border-color:var(--gold-deep)}
+  .mini-btn[aria-pressed="true"]{background:var(--navy-850);color:#fff;border-color:var(--navy-850)}
+  .app-step h3{margin:0 0 .45rem;font-size:1.25rem;font-weight:800}
+  .app-step .instruct{margin:0 0 1.1rem;line-height:1.65;color:var(--muted-light)}
+  .app-step .instruct b{color:var(--ink)}
+  .app-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  @media (max-width:600px){ .app-grid{grid-template-columns:1fr} }
+  .app-grid label{display:block;font-size:.88rem;font-weight:650;margin-bottom:.35rem}
+  .app-grid input,.app-grid textarea,.app-grid select{width:100%;border-radius:12px;border:1px solid var(--line-light);background:var(--paper-card);color:var(--ink);padding:.75rem .85rem;font-family:var(--font);font-size:1rem;min-height:2.9rem}
+  .app-grid textarea{min-height:5rem;resize:vertical}
+  .app-grid .full{grid-column:1/-1}
+  .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  @media (max-width:600px){ .photo-grid{grid-template-columns:1fr} }
+  .photo-slot{border:2px dashed var(--line-light);border-radius:16px;background:var(--paper-card);padding:1rem;text-align:center}
+  .photo-slot.done{border-style:solid;border-color:var(--gold-deep)}
+  .photo-slot h4{margin:0 0 .3rem;font-size:1rem;font-weight:750}
+  .photo-slot p{margin:0 0 .8rem;font-size:.86rem;line-height:1.5;color:var(--muted-light)}
+  .photo-slot img{width:100%;max-height:190px;object-fit:cover;border-radius:10px;margin:0 auto .7rem;display:none}
+  .photo-slot.has-img img{display:block}
+  .photo-slot .cam-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--navy-850);color:#fff;border:none;border-radius:999px;padding:.7rem 1.15rem;font-weight:700;font-size:.92rem;cursor:pointer;font-family:var(--font);min-height:2.75rem}
+  .photo-slot .cam-btn svg{width:19px;height:19px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .photo-status{font-size:.83rem;font-weight:650;color:var(--gold-deep);min-height:1.2em;margin-top:.55rem}
+  @media (prefers-color-scheme: dark){ .photo-status{color:var(--gold-bright)} }
+  .skip-row{margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+  .app-nav{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+  .app-nav .spacer{flex:1}
+  .encourage{margin-top:1rem;background:rgba(233,195,92,.14);border:1px solid rgba(201,155,47,.45);border-radius:12px;padding:.75rem .95rem;line-height:1.55;font-size:.93rem}
+  .ask-box{margin-top:1.3rem;border-top:1px solid var(--line-light);padding-top:1.1rem}
+  .ask-box h4{margin:0 0 .55rem;font-size:1rem;font-weight:750}
+  .ask-chips{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.7rem}
+  .ask-row{display:flex;gap:.55rem}
+  .ask-row input{flex:1;border-radius:12px;border:1px solid var(--line-light);background:var(--paper-card);color:var(--ink);padding:.7rem .85rem;font-family:var(--font);font-size:1rem;min-height:2.9rem;min-width:0}
+  .ask-answer{margin-top:.8rem;line-height:1.6;background:var(--paper-card);border:1px solid var(--line-light);border-radius:12px;padding:.85rem 1rem;display:none}
+  .ask-answer.show{display:block}
+  .review-list{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
+  .review-list li{background:var(--paper-card);border:1px solid var(--line-light);border-radius:12px;padding:.75rem .95rem;line-height:1.55;font-size:.95rem}
+  .review-list b{display:block;font-size:.8rem;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:.2rem}
+  @media (prefers-color-scheme: dark){ .review-list b{color:var(--gold)} }
+  .thank-you{text-align:center}
+  .thank-you h3{font-size:1.55rem}
+  .thank-you .instruct{text-align:center;max-width:560px;margin-left:auto;margin-right:auto}
+  .thank-check{width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:var(--navy-850);color:var(--gold);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:800;line-height:1}
+  .app-subhead{margin:1.15rem 0 .6rem;font-size:.95rem;font-weight:800;color:var(--ink)}
+  .app-subhead:first-child{margin-top:0}
+  .field-note{font-size:.82rem;line-height:1.5;color:var(--muted-light);margin-top:.35rem}
+  .mic-btn{display:inline-flex;align-items:center;gap:.45rem;margin-top:.5rem}
+  .mic-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ---------- Chat with Christine ---------- */
+  .btn-chat{background:rgba(233,195,92,.14);color:var(--gold-bright);border-color:rgba(233,195,92,.65)}
+  .btn-chat:hover{background:rgba(233,195,92,.26)}
+  #chatFab{position:fixed;right:1rem;bottom:calc(1rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:55;display:inline-flex;align-items:center;gap:.55rem;background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));color:#231a02;border:none;border-radius:999px;padding:.85rem 1.3rem;font-family:var(--font);font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+  #chatFab svg{width:21px;height:21px;stroke:#231a02;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  #chatFab:hover{transform:translateY(-1px)}
+  #chatPanel{position:fixed;right:1rem;bottom:calc(4.6rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));z-index:56;width:min(410px,calc(100vw - 1.6rem));max-height:min(76vh,680px);display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border-radius:20px;box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden;border:1px solid var(--line-light)}
+  #chatPanel[hidden]{display:none}
+  @media (max-width:560px){
+    #chatPanel{right:.8rem}
+    #chatFab{right:.8rem;width:3.5rem;height:3.5rem;padding:0;justify-content:center;border-radius:50%}
+    #chatFab span{display:none}
+  }
+  .chat-head{background:linear-gradient(150deg,var(--navy-800),var(--navy-950));color:#fff;display:flex;align-items:center;gap:.7rem;padding:.85rem 1rem}
+  .chat-head .avatar{flex:none;width:42px;height:42px;border-radius:50%;background:var(--navy-850);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:850;border:2px solid var(--gold)}
+  .chat-head-txt{flex:1;min-width:0}
+  .chat-head-txt b{display:block;font-size:1rem}
+  .chat-head-txt span{display:block;font-size:.74rem;color:var(--on-navy-muted);line-height:1.35}
+  .chat-close{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;font-size:1.2rem;cursor:pointer;line-height:1}
+  .chat-msgs{overflow-y:auto;padding:1rem;display:grid;gap:.7rem;flex:1;align-content:start}
+  .chat-msg{max-width:90%;border-radius:14px;padding:.7rem .85rem;line-height:1.55;font-size:.95rem}
+  .chat-msg.bot{background:var(--paper-card);border:1px solid var(--line-light);justify-self:start}
+  .chat-msg.user{background:var(--navy-850);color:#fff;justify-self:end}
+  .chat-msg .msg-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.6rem}
+  .chat-msg .act-btn{background:var(--gold);border-color:var(--gold-deep);color:#231a02;font-weight:700}
+  .chat-chips{display:flex;gap:.4rem;flex-wrap:wrap;padding:0 1rem .6rem}
+  .chat-form{display:flex;gap:.5rem;padding:0 1rem .6rem}
+  .chat-form input{flex:1;min-width:0;border-radius:12px;border:1px solid var(--line-light);background:var(--paper-card);color:var(--ink);padding:.7rem .85rem;font-family:var(--font);font-size:1rem;min-height:2.9rem}
+  .chat-note{margin:0;padding:0 1rem .9rem;font-size:.78rem;line-height:1.5;color:var(--muted-light)}
+  .chat-status{margin:0;padding:0 1rem .55rem;font-size:.8rem;line-height:1.45;color:var(--gold-deep);font-weight:650;min-height:1.15em}
+  @media (prefers-color-scheme: dark){ .chat-status{color:var(--gold-bright)} }
+  .chat-status:empty{display:none}
+  .chat-msg.thinking{color:var(--muted-light);font-style:italic}
+  .chat-msg.thinking .dots i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold-deep);margin-left:3px;vertical-align:middle;animation:chatBlink 1.1s infinite}
+  .chat-msg.thinking .dots i:nth-child(2){animation-delay:.18s}
+  .chat-msg.thinking .dots i:nth-child(3){animation-delay:.36s}
+  @keyframes chatBlink{0%,70%,100%{opacity:.25}35%{opacity:1}}
+  @media (prefers-reduced-motion: reduce){ .chat-msg.thinking .dots i{animation:none;opacity:.6} }
+  .chat-form button[disabled],.chat-form input[disabled]{opacity:.55}
+  .info-sec{margin:0 0 .55rem;font-size:1.08rem;font-weight:800}
+  .info-list{margin:0 0 1.2rem;padding-left:1.15rem;display:grid;gap:.45rem;line-height:1.55}
+</style>
+</head>
+<body>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div id="earthWrap" aria-hidden="true">
+  <div id="earthBall">
+    <img src="assets/earth.png" alt="" width="810" height="810" />
+  </div>
+</div>
+<div id="passers" aria-hidden="true">
+  <div class="passer passer-mars"><img src="assets/mars.jpg" alt="" width="480" height="451" /></div>
+  <div class="passer passer-jupiter"><img src="assets/jupiter.jpg" alt="" width="480" height="384" /></div>
+  <div class="passer passer-saturn"><img src="assets/saturn.jpg" alt="" width="640" height="327" /></div>
+</div>
+<div id="warpFlash" aria-hidden="true"></div>
+<div id="warpCaption" aria-hidden="true">Entering the Universe</div>
+
+<div class="page">
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Insurance Universe — home">
+        <img src="assets/globe-logo.webp" alt="" width="42" height="42" />
+        <span>
+          <span class="bname">Insurance <span>Universe</span></span>
+          <span class="bsub" style="display:block">by C Dopson Insurance Group</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nl" href="#coverage">Coverage</a>
+        <a class="nl" href="#how">How it works</a>
+        <a class="nl" href="#vault">My Insurance</a>
+        <a class="nl" href="#visit">Visit us</a>
+        <a class="nl" href="https://quote.getinsuranceuniverse.com">Start a quote</a>
+        <button class="btn btn-ghost btn-small sound-btn" type="button" id="soundToggle" aria-pressed="true" aria-label="Sound on — tap to mute">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path class="waves" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="slash" d="M4 4l16 16"/></svg>
+          <span id="soundLabel">Sound on</span>
+        </button>
+        <button class="btn btn-gold btn-small" type="button" data-open-app="Business / Commercial">Get a Quote</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <img class="hero-logo" src="assets/globe-logo.webp" alt="Insurance Universe gold globe logo" width="132" height="132" />
+        <h1>All your insurance.<br /><span class="gold">One universe.</span></h1>
+        <p class="lede">Business, auto, and home coverage — shopped across multiple carriers by a real, licensed agency in Darby, Pennsylvania, and kept in one place you can actually find when you need it.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-gold" type="button" data-open-app="Business / Commercial">✦ &nbsp;Get a Quote — start your application</button>
+          <button class="btn btn-chat" type="button" data-open-chat>Chat with Christine</button>
+          <a class="btn btn-ghost" href="#vault">My Insurance Wallet</a>
+        </div>
+        <p class="warp-hint">Tap Get a Quote — your application opens right away</p>
+        <div class="hero-facts" aria-label="Agency facts">
+          <span><b>Est. 2014</b>&nbsp; C Dopson Insurance Group</span>
+          <span><b>Darby, PA</b>&nbsp; 887 Main Street</span>
+          <span><b>Mon–Fri</b>&nbsp; 10 AM – 5 PM</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="sheet">
+      <!-- COVERAGE -->
+      <section class="block wrap" id="coverage">
+        <div class="sec-head">
+          <span class="mono-tag">Coverage</span>
+          <h2>One agency for the whole orbit</h2>
+          <p>Commercial first — one policy or twenty — we place coverage with multiple carriers and compare them item for item, so you see the differences before you decide.</p>
+        </div>
+        <div class="cov-grid">
+          <article class="cov">
+            <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="1.5"/><path d="M9 20.5v-5h6v5M8.5 7.5h2M13.5 7.5h2M8.5 11h2M13.5 11h2"/></svg></div>
+            <h3>Business &amp; Contractors</h3>
+            <p>General liability, business owners policies, and workers&rsquo; comp for contractors, retailers, restaurants, and service businesses of every size.</p>
+            <div class="cov-actions">
+              <button class="btn btn-navy cov-start" type="button" data-open-app="Business / Commercial">Start the business application →</button>
+              <button class="cov-info-link" type="button" data-open-info="Business / Commercial">What business coverage includes &amp; what we&rsquo;ll ask for</button>
+            </div>
+          </article>
+          <article class="cov">
+            <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 16l1.5-5.5A2 2 0 0 1 7.4 9h9.2a2 2 0 0 1 1.9 1.5L20 16"/><path d="M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M9.1 19h5.8"/></svg></div>
+            <h3>Auto</h3>
+            <p>Everyday drivers, families with teens, and hard-to-place risks. Send photos of your license and current card — we capture every driver and vehicle, then shop it.</p>
+            <div class="cov-actions">
+              <button class="btn btn-navy cov-start" type="button" data-open-app="Auto">Start the auto application →</button>
+              <button class="cov-info-link" type="button" data-open-info="Auto">What auto coverage includes &amp; what we&rsquo;ll ask for</button>
+            </div>
+          </article>
+          <article class="cov">
+            <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg></div>
+            <h3>Home &amp; Property</h3>
+            <p>Homeowners, renters, landlord and dwelling-fire policies, and lessor&rsquo;s-risk for rental properties across the Philadelphia area.</p>
+            <div class="cov-actions">
+              <button class="btn btn-navy cov-start" type="button" data-open-app="Home / Property">Start the home application →</button>
+              <button class="cov-info-link" type="button" data-open-info="Home / Property">What home coverage includes &amp; what we&rsquo;ll ask for</button>
+            </div>
+          </article>
+          <article class="cov">
+            <div class="ic"><svg viewBox="0 0 24 24"><path d="M2.5 20h19M4.5 20v-8l7.5-6 7.5 6v8"/><path d="M12 6V3.5M10.2 4.7h3.6"/></svg></div>
+            <h3>Churches &amp; Nonprofits</h3>
+            <p>Property and liability programs built for houses of worship and community organizations — the ministries and missions we know firsthand.</p>
+            <div class="cov-actions">
+              <button class="btn btn-navy cov-start" type="button" data-open-app="Church / Nonprofit">Start the church application →</button>
+              <button class="cov-info-link" type="button" data-open-info="Church / Nonprofit">What church coverage includes &amp; what we&rsquo;ll ask for</button>
+            </div>
+          </article>
+          <article class="cov">
+            <div class="ic"><svg viewBox="0 0 24 24"><path d="M2.5 17V7.5h11V17M13.5 10.5h4l3.5 3.5v3h-2"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><path d="M8.3 17.5h6.4M2.5 17.5h2.2"/></svg></div>
+            <h3>Trucking &amp; Commercial Auto</h3>
+            <p>Owner-operators and fleets, including non-emergency medical transportation. Filings, certificates, and renewals handled by people who do this daily.</p>
+            <div class="cov-actions">
+              <button class="btn btn-navy cov-start" type="button" data-open-app="Trucking / Commercial Auto">Start the trucking application →</button>
+              <button class="cov-info-link" type="button" data-open-info="Trucking / Commercial Auto">What trucking coverage includes &amp; what we&rsquo;ll ask for</button>
+            </div>
+          </article>
+          <article class="cov">
+            <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.4 2.8-5 5.5-5s4.9 1.6 5.5 5"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.9M17.8 15.4c1.5.7 2.4 2.2 2.7 4.6"/></svg></div>
+            <h3>Child Care &amp; Home Care</h3>
+            <p>Daycare centers, group homes, and home-care agencies — specialized liability and property coverage for the people who care for everyone else.</p>
+            <div class="cov-actions">
+              <button class="btn btn-navy cov-start" type="button" data-open-app="Child Care / Home Care">Start the care application →</button>
+              <button class="cov-info-link" type="button" data-open-info="Child Care / Home Care">What care coverage includes &amp; what we&rsquo;ll ask for</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="block wrap" id="how">
+        <div class="sec-head">
+          <span class="mono-tag">How it works</span>
+          <h2>Photos first. Guesswork never.</h2>
+          <p>The fastest accurate quote starts with the documents you already have — not a long form full of questions you have to look up.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="num">STEP 01</span>
+            <h3>Send the photos</h3>
+            <p>Your driver&rsquo;s license, registration, and current insurance card. Already insured? Add your declarations page and we&rsquo;ll compare your coverage item for item.</p>
+          </div>
+          <div class="step">
+            <span class="num">STEP 02</span>
+            <h3>We shop the carriers</h3>
+            <p>Your information goes to multiple appointed carriers at once. A licensed agent at C Dopson Insurance Group reviews every quote before it reaches you — no raw computer prices.</p>
+          </div>
+          <div class="step">
+            <span class="num">STEP 03</span>
+            <h3>You decide, we service it</h3>
+            <p>Pick the coverage that fits, and your policies live in your My Insurance wallet — with a local agency a phone call away at renewal, claim, or certificate time.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUOTE -->
+      <section class="block wrap" id="quote">
+        <div class="quote-panel">
+          <span class="mono-tag" style="color:var(--gold)">Start here</span>
+          <h2>Get your quote</h2>
+          <p>Tap the kind of insurance you need — your application opens right away, and Christine walks you through it step by step, out loud and in writing, including photos of your driver&rsquo;s license and your current insurance card or declarations page, so we can describe what you need covered and compare your coverage accurately. Prefer a person first? Tap &ldquo;Request a callback&rdquo; and we&rsquo;ll call you. Rather start with a short email? The quick form under the buttons does that instead.</p>
+          <div class="quote-types" role="group" aria-label="Type of insurance">
+            <button class="qtype chosen" type="button" data-qtype="Business / Commercial">Business</button>
+            <button class="qtype" type="button" data-qtype="Auto">Auto</button>
+            <button class="qtype" type="button" data-qtype="Home / Property">Home / Property</button>
+            <button class="qtype" type="button" data-qtype="Church / Nonprofit">Church / Nonprofit</button>
+            <button class="qtype" type="button" data-qtype="Trucking / Commercial Auto">Trucking</button>
+            <button class="qtype" type="button" data-qtype="Request a callback">Request a callback</button>
+          </div>
+          <form class="qform" id="quoteForm">
+            <div>
+              <label for="qName">Your name</label>
+              <input id="qName" name="name" type="text" autocomplete="name" placeholder="Full name" required />
+            </div>
+            <div>
+              <label for="qPhone">Best phone</label>
+              <input id="qPhone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required />
+            </div>
+            <div class="full">
+              <label for="qMsg">Anything we should know? <span style="font-weight:400;color:var(--on-navy-muted)">(vehicles, property address, business type — optional)</span></label>
+              <textarea id="qMsg" name="msg" placeholder="e.g. Two cars, drivers are me and my spouse. Current policy renews next month."></textarea>
+            </div>
+            <div class="full">
+              <button class="btn btn-gold" type="submit" style="width:100%;font-size:1.05rem;padding:.95rem">Send my request by email →</button>
+              <p class="qnote">Sending opens your own email app addressed to the agency at <b style="color:#fff">theinsurancekings1@gmail.com</b>. Nothing is submitted until you press send there. You can also attach photos of your license, registration, and insurance card to that email — that&rsquo;s the fastest route to an accurate quote.</p>
+              <p class="qstatus" id="qStatus" role="status" aria-live="polite"></p>
+              <p class="qwallet" id="walletTip" hidden>After your quote, put your insurance in your wallet — keep every policy in the <a href="#vault">My Insurance wallet</a>, all in one universe.</p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- VAULT -->
+    <section class="vault" id="vault">
+      <div class="wrap">
+        <div>
+          <span class="mono-tag" style="color:var(--gold)">My Insurance Wallet</span>
+          <h2>Every policy you own.<br /><span class="gold">One wallet.</span></h2>
+          <p>Business, auto, home, life, health — any carrier, any agent. Store them all in the My Insurance wallet on your phone, so your policy numbers, cards, and renewal dates are in your hand at the DMV, the accident scene, or the closing table.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>All of them, not just ours</b> — policies from any company belong in your wallet.</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Import from your email</b> — forward a policy or card and add it in seconds.</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Straight to your carrier</b> — each policy card links out to that company when you need them.</span></li>
+          </ul>
+          <button class="btn btn-gold" type="button" id="walletSetupBtn">Ask us to set up your wallet</button>
+          <p style="margin-top:.8rem"><a class="btn btn-ghost" href="https://myinsurancefolder.com">Open the My Insurance wallet &rarr;</a></p>
+        </div>
+        <div class="price-card">
+          <div class="row"><span class="who">C Dopson Insurance Group customers</span><span class="amt">FREE</span></div>
+          <div class="row"><span class="who">Everyone else</span><span class="amt">$5<small> / MONTH</small></span></div>
+          <p>The Insurance Universe app itself is free. The wallet is our thank-you to the customers who trust us with their coverage — and five dollars a month for everyone else who wants the same order in their insurance life.</p>
+          <p style="margin:0;font-size:.82rem">getinsuranceuniverse.com</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="sheet" style="border-radius:0">
+      <!-- ABOUT / VISIT -->
+      <section class="block wrap" id="visit">
+        <div class="about-grid">
+          <div>
+            <span class="mono-tag">The agency behind it</span>
+            <h2>Insurance Universe is run by C Dopson Insurance Group</h2>
+            <p>Insurance Universe is the public front door. Behind it is C Dopson Insurance Group — an independent agency founded in 2014 and rooted on Main Street in Darby, serving families, churches, and businesses across Delaware County and greater Philadelphia.</p>
+            <p>Independent means we work for you, not one insurance company: we place your coverage with the carrier that fits, review every quote before it reaches you, and stay your agent when it&rsquo;s time to renew, file a claim, or get a certificate out the door.</p>
+            <button class="btn btn-navy" type="button" data-open-app="Business / Commercial">Work with us — start an application</button>
+          </div>
+          <aside class="contact-card" aria-label="Office information">
+            <h3>Visit the office</h3>
+            <dl>
+              <div><dt>Address</dt><dd>887 Main Street<br />Darby, PA 19023</dd></div>
+              <div><dt>Hours</dt><dd>Monday – Friday, 10 AM – 5 PM<br /><span style="font-weight:500;color:var(--muted-light)">Evenings &amp; weekends by appointment</span></dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:theinsurancekings1@gmail.com">theinsurancekings1@gmail.com</a></dd></div>
+              <div><dt>Online</dt><dd>getinsuranceuniverse.com</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span class="fbrand"><img src="assets/globe-logo.webp" alt="" width="34" height="34" /> Insurance Universe</span>
+      <p>Operated by C Dopson Insurance Group, Darby, Pennsylvania — est. 2014. Coverage is subject to carrier underwriting and policy terms; a quote is not a binder of insurance.</p>
+      <button type="button" id="motionToggle" aria-pressed="false">Pause the stars</button>
+    </div>
+  </footer>
+</div>
+
+<!-- CHAT WITH CHRISTINE -->
+<button id="chatFab" type="button" aria-label="Chat with Christine" aria-haspopup="dialog" aria-expanded="false" aria-controls="chatPanel">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+  <span>Chat with Christine</span>
+</button>
+<div id="chatPanel" role="dialog" aria-label="Chat with Christine" hidden>
+  <div class="chat-head">
+    <div class="avatar" aria-hidden="true">C</div>
+    <div class="chat-head-txt">
+      <b>Christine</b>
+      <span>Live AI assistant — Insurance Universe, by C Dopson Insurance Group. Ask me to explain any coverage in plain language, or tell me what you need a quote for.</span>
+    </div>
+    <button class="chat-close" type="button" id="chatClose" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <p class="chat-status" id="chatStatus" role="status" aria-live="polite"></p>
+  <div class="chat-chips">
+    <button class="mini-btn chat-chip" type="button">What does comprehensive cover?</button>
+    <button class="mini-btn chat-chip" type="button">What is a deductible?</button>
+    <button class="mini-btn chat-chip" type="button">Do I need workers&rsquo; comp?</button>
+    <button class="mini-btn chat-chip" type="button">What is a business owners policy?</button>
+    <button class="mini-btn chat-chip" type="button">How do I get a quote?</button>
+    <button class="mini-btn chat-chip" type="button">What happens after a car accident?</button>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Ask about a coverage…" aria-label="Type your question for Christine" autocomplete="off" />
+    <button class="btn btn-navy btn-small" type="submit">Send</button>
+  </form>
+  <p class="chat-note">Christine is a live AI assistant — she explains coverage in plain language and can start collecting what a quote needs, right here. She never quotes a price or binds coverage: a licensed agent at C Dopson Insurance Group reviews every quote before it reaches you. If her live connection ever stalls, she answers from her prepared answers instead, so this chat never goes silent.</p>
+</div>
+
+<!-- COVERAGE INFORMATION SCREEN -->
+<div class="app-overlay" id="infoOverlay" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+  <div class="app-card">
+    <div class="app-top">
+      <button class="app-close" type="button" id="infoClose" aria-label="Close coverage details">×</button>
+      <span class="mono-tag" style="color:var(--gold);margin-bottom:.4rem">Coverage details</span>
+      <h2 id="infoTitle">Coverage</h2>
+      <p id="infoIntro"></p>
+    </div>
+    <div class="app-body">
+      <h3 class="info-sec">What it typically covers</h3>
+      <ul class="info-list" id="infoCovers"></ul>
+      <h3 class="info-sec">What we&rsquo;ll ask you for</h3>
+      <ul class="info-list" id="infoNeed"></ul>
+      <p style="margin:0;line-height:1.6;color:var(--muted-light);font-size:.93rem">Exact coverage depends on the policy the carrier issues — a licensed agent reviews your quote with you before you decide.</p>
+      <div class="app-nav">
+        <button class="btn btn-ghost" type="button" id="infoAsk" style="color:var(--ink);border-color:var(--line-light);background:var(--paper-card)">Ask Christine about this</button>
+        <span class="spacer"></span>
+        <button class="btn btn-gold" type="button" id="infoStart">Start the application →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GUIDED APPLICATION -->
+<div class="app-overlay" id="appOverlay" role="dialog" aria-modal="true" aria-labelledby="appTitle" hidden>
+  <div class="app-card">
+    <div class="app-top">
+      <button class="app-close" type="button" id="appClose" aria-label="Close application">×</button>
+      <span class="mono-tag" style="color:var(--gold);margin-bottom:.4rem">Guided application</span>
+      <h2 id="appTitle">Auto application</h2>
+      <p id="appSub">Christine will walk you through every step in her soft, gentle voice — the same voice as her welcome — listen, or read along. You can pause the voice any time.</p>
+      <div class="app-progress" aria-hidden="true"><i id="appBar" style="width:20%"></i></div>
+      <span class="app-progress-label" id="appProgressLabel">Step 1 of 5</span>
+    </div>
+    <div class="app-body">
+      <div class="assistant" aria-live="polite">
+        <div class="avatar" aria-hidden="true">C</div>
+        <div style="flex:1;min-width:0">
+          <div class="who">Christine — your application guide</div>
+          <p id="assistantMsg">Welcome! I&rsquo;ll stay with you the whole way.</p>
+          <div class="assistant-actions">
+            <button class="mini-btn" type="button" id="speakAgain">Hear this step again</button>
+            <button class="mini-btn" type="button" id="voiceToggle" aria-pressed="true">Voice: On</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <section class="app-step" data-step="1" data-flow="all">
+        <h3>First, how do we reach you?</h3>
+        <p class="instruct">Type your <b>full name</b> and the <b>best phone number</b> for you. That&rsquo;s all we need to start — Christine will guide you through the photos next. Nothing is sent until you review it at the end.</p>
+        <div class="app-grid">
+          <div><label for="aName">Your full name</label><input id="aName" type="text" autocomplete="name" placeholder="Full name" /></div>
+          <div><label for="aPhone">Best phone</label><input id="aPhone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" /></div>
+          <div class="full"><label for="aEmail">Email <span style="font-weight:400;color:var(--muted-light)">(optional)</span></label><input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+        </div>
+        <p class="encourage">You&rsquo;re starting strong — this whole application takes most people about five minutes, and you can stop and pick it back up with us by phone at any point.</p>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="app-step" data-step="2" data-flow="standard" hidden>
+        <h3>Take a photo of the front of your driver&rsquo;s license</h3>
+        <p class="instruct">Only the <b>front</b> of your license is needed for a quote — the side with your photo and license number. Tap <b>Take photo</b> below, lay it flat on a table in good light, keep all four corners in the picture, and make sure the words are easy to read — no glare, no fingers over the text. You do <b>not</b> need the back. <b>Every driver in your household needs a front-of-license photo</b>, so use the extra slot for a second driver, and tell us in the last step if there are more.</p>
+        <div class="photo-grid">
+          <div class="photo-slot" data-slot="License — front">
+            <h4>License — front only</h4><p>The side with your photo and license number. That&rsquo;s all we need — no back photo required.</p>
+            <img alt="Preview of the front of your driver's license" />
+            <label class="cam-btn"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> Take photo<input type="file" accept="image/*" capture="environment" hidden /></label>
+            <div class="photo-status" role="status"></div>
+          </div>
+          <div class="photo-slot" data-slot="Second driver license — front">
+            <h4>Second driver — license front</h4><p>Spouse, teen, or anyone else who drives your cars. Skip if it&rsquo;s just you.</p>
+            <img alt="Preview of the second driver's license" />
+            <label class="cam-btn"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> Take photo<input type="file" accept="image/*" capture="environment" hidden /></label>
+            <div class="photo-status" role="status"></div>
+          </div>
+          <div class="photo-slot" data-slot="Vehicle registration">
+            <h4>Vehicle registration</h4><p>One registration card per vehicle helps us match each car exactly. Optional, but it speeds things up.</p>
+            <img alt="Preview of your vehicle registration" />
+            <label class="cam-btn"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> Take photo<input type="file" accept="image/*" capture="environment" hidden /></label>
+            <div class="photo-status" role="status"></div>
+          </div>
+        </div>
+        <p class="encourage">Nice work — clear license photos are the single biggest reason a quote comes back fast and accurate. You&rsquo;re already ahead.</p>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="app-step" data-step="3" data-flow="standard" hidden>
+        <h3>Now your current insurance — ID card or declarations page</h3>
+        <p class="instruct">If you have insurance now, take a photo of your <b>insurance ID card</b> — the card in your glove box or wallet. Even better, add your <b>declarations page</b>: that&rsquo;s the page in your policy that lists your vehicles, drivers, and coverage amounts. With it, we can describe your vehicles exactly the way your current company does and compare your coverage item for item. No insurance right now? Just tap <b>&ldquo;I don&rsquo;t have current insurance&rdquo;</b> below and keep going.</p>
+        <div class="photo-grid">
+          <div class="photo-slot" data-slot="Insurance ID card">
+            <h4>Insurance ID card</h4><p>Front of the card — company name, policy number, vehicles, and dates should be readable.</p>
+            <img alt="Preview of your insurance ID card" />
+            <label class="cam-btn"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> Take photo<input type="file" accept="image/*" capture="environment" hidden /></label>
+            <div class="photo-status" role="status"></div>
+          </div>
+          <div class="photo-slot" data-slot="Declarations page">
+            <h4>Declarations page</h4><p>The policy page listing your vehicles, drivers, and coverage limits. A photo or a screenshot from your insurer&rsquo;s app both work.</p>
+            <img alt="Preview of your declarations page" />
+            <label class="cam-btn"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> Take photo<input type="file" accept="image/*" capture="environment" hidden /></label>
+            <div class="photo-status" role="status"></div>
+          </div>
+        </div>
+        <div class="skip-row">
+          <button class="mini-btn" type="button" id="noInsuranceBtn" aria-pressed="false">I don&rsquo;t have current insurance</button>
+          <span id="noInsuranceNote" style="font-size:.9rem;color:var(--muted-light)"></span>
+        </div>
+        <p class="encourage">Halfway there. These two photos do the heavy lifting — they tell us your vehicles, your VINs, and the coverage you already carry.</p>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="app-step" data-step="4" data-flow="standard" hidden>
+        <h3>Tell us about your vehicles and drivers</h3>
+        <p class="instruct">In your own words: <b>each vehicle</b> (year, make, and model), <b>who drives it</b>, and <b>about how many miles it&rsquo;s driven in a year</b>. You can type it — or tap <b>Speak instead</b> and just tell Christine out loud. Don&rsquo;t worry about perfect numbers; your photos already carry most of the detail.</p>
+        <div class="app-grid">
+          <div><label for="aDrivers">How many drivers?</label><input id="aDrivers" type="text" inputmode="numeric" placeholder="e.g. 2" /></div>
+          <div><label for="aVehicles">How many vehicles?</label><input id="aVehicles" type="text" inputmode="numeric" placeholder="e.g. 2" /></div>
+          <div class="full">
+            <label for="aDetails">Vehicles, drivers &amp; yearly miles</label>
+            <textarea id="aDetails" placeholder="e.g. 2021 Honda Accord — I drive it, about 12,000 miles a year. 2018 Ford F-150 — my husband drives it, about 8,000 miles a year."></textarea>
+            <button class="mini-btn mic-btn" type="button" id="dictateBtn" data-dictate="aDetails"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg> <span>Speak instead — tap and talk</span></button>
+            <span id="dictateNote" class="dictate-note" style="font-size:.85rem;color:var(--muted-light);margin-left:.4rem"></span>
+          </div>
+        </div>
+        <p class="encourage">Almost done — one short review after this and your application is on its way to a licensed agent.</p>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="app-step" data-step="5" data-flow="standard" hidden>
+        <h3>Review &amp; send</h3>
+        <p class="instruct">Here&rsquo;s everything you gave us. When you tap <b>Send my application by email</b>, your email app opens with all of it written out — <b>attach the photos you just took</b> (they&rsquo;re in your photo library) and press send. A licensed agent at C Dopson Insurance Group reviews it and shops your quote across our carriers.</p>
+        <ul class="review-list" id="reviewList"></ul>
+        <p class="qstatus" id="appStatus" role="status" aria-live="polite" style="color:var(--gold-deep)"></p>
+        <p class="encourage">You did it — finishing this puts you ahead of most shoppers, because your quote starts from real documents, not guesses.</p>
+      </section>
+
+      <!-- HOME APPLICATION — STEP 2 -->
+      <section class="app-step" data-step="2" data-flow="home" hidden>
+        <h3>Your ID, and the home&rsquo;s address</h3>
+        <p class="instruct">Take a photo of your <b>driver&rsquo;s license or photo ID</b> — the one that shows the <b>home address</b>. Lay it flat in good light and keep all four corners in the picture. Then type the <b>address of the home you want insured</b> below — if it&rsquo;s different from your ID, that&rsquo;s fine, just tell us.</p>
+        <div class="photo-grid">
+          <div class="photo-slot" data-slot="Home — ID / license front">
+            <h4>Your license or photo ID</h4><p>The side with your photo and the home address. Front only — no back needed.</p>
+            <img alt="Preview of your license or photo ID" />
+            <label class="cam-btn"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> Take photo<input type="file" accept="image/*" capture="environment" hidden /></label>
+            <div class="photo-status" role="status"></div>
+          </div>
+          <div class="photo-slot" data-slot="Home — co-owner ID front">
+            <h4>Co-owner ID <span style="font-weight:500;color:var(--muted-light)">(if there is one)</span></h4><p>A spouse or co-owner who will be on the policy. Skip if it&rsquo;s just you.</p>
+            <img alt="Preview of the co-owner's ID" />
+            <label class="cam-btn"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> Take photo<input type="file" accept="image/*" capture="environment" hidden /></label>
+            <div class="photo-status" role="status"></div>
+          </div>
+        </div>
+        <div class="app-grid" style="margin-top:1rem">
+          <div class="full"><label for="hAddress">Address of the home to be insured</label><input id="hAddress" type="text" autocomplete="street-address" placeholder="Street address" /></div>
+          <div><label for="hCity">City</label><input id="hCity" type="text" autocomplete="address-level2" placeholder="City" /></div>
+          <div><label for="hZip">ZIP code</label><input id="hZip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP" /></div>
+        </div>
+        <p class="encourage">Good start — the address and your ID are the two things every home quote begins with.</p>
+      </section>
+
+      <!-- HOME APPLICATION — STEP 3 -->
+      <section class="app-step" data-step="3" data-flow="home" hidden>
+        <h3>Tell Christine about the home itself</h3>
+        <p class="instruct">Answer what you know and skip what you don&rsquo;t — a licensed agent can confirm the rest with you. These are the exact questions the carriers ask us about every home.</p>
+        <div class="app-grid">
+          <div><label for="hYearBuilt">What year was the home built? <span style="font-weight:400;color:var(--muted-light)">(how old is the house?)</span></label><input id="hYearBuilt" type="text" placeholder="e.g. Built in 1962 — or about 60 years old" /></div>
+          <div><label for="hBeds">How many bedrooms?</label><input id="hBeds" type="text" inputmode="numeric" placeholder="e.g. 3" /></div>
+          <div><label for="hBaths">How many bathrooms?</label><input id="hBaths" type="text" inputmode="decimal" placeholder="e.g. 2, or 1.5" /></div>
+          <div><label for="hBasement">Basement</label><select id="hBasement"><option value="">Choose one…</option><option>Finished basement</option><option>Partially finished</option><option>Unfinished basement</option><option>No basement</option></select></div>
+          <div><label for="hHeat">How is the home heated?</label><select id="hHeat"><option value="">Choose one…</option><option>Gas heat</option><option>Electric heat</option><option>Oil heat</option><option>Heat pump</option><option>Wood stove / other</option><option>Not sure</option></select></div>
+          <div><label for="hRoofAge">How old is the roof?</label><input id="hRoofAge" type="text" placeholder="e.g. About 8 years old, or put on in 2019" /></div>
+          <div><label for="hRoofType">What kind of roof is it?</label><select id="hRoofType"><option value="">Choose one…</option><option>Shingles</option><option>Flat roof</option><option>A-frame / steep pitch</option><option>Metal</option><option>Tile or slate</option><option>Not sure</option></select></div>
+        </div>
+        <p class="encourage">You&rsquo;re doing great — the roof and the heat are two of the biggest pricing factors, and you just covered both.</p>
+      </section>
+
+      <!-- HOME APPLICATION — STEP 4 -->
+      <section class="app-step" data-step="4" data-flow="home" hidden>
+        <h3>Home systems, comfort &amp; safety</h3>
+        <p class="instruct">A few questions about the inside of the home — updates to the plumbing and electrical systems, the air, and the safety features carriers give credit for.</p>
+        <div class="app-grid">
+          <div><label for="hPlumbing">When was the last major plumbing work done?</label><input id="hPlumbing" type="text" placeholder="e.g. New water heater 2023, pipes updated 2018, or never" /></div>
+          <div><label for="hElectrical">When was the electrical system last updated?</label><input id="hElectrical" type="text" placeholder="e.g. Panel updated 2021, rewired 2016, or never / not sure" /></div>
+          <div><label for="hLeaks">Are there any leaks in the house right now?</label><select id="hLeaks"><option value="">Choose one…</option><option>No leaks</option><option>Yes — there is a leak</option><option>Not sure</option></select></div>
+          <div class="full"><label for="hLeakDetails">If there is a leak, where is it and how bad? <span style="font-weight:400;color:var(--muted-light)">(optional)</span></label><input id="hLeakDetails" type="text" placeholder="e.g. Slow drip under the kitchen sink" /></div>
+          <div><label for="hAC">What kind of air does the home have?</label><select id="hAC"><option value="">Choose one…</option><option>Central air</option><option>Window air conditioners</option><option>Window fans only</option><option>No air conditioning</option></select></div>
+          <div><label for="hHandrails">Are there handrails on the steps?</label><select id="hHandrails"><option value="">Choose one…</option><option>Yes — all steps have handrails</option><option>Some steps</option><option>No handrails</option><option>No steps</option></select></div>
+          <div><label for="hSmokers">Does anyone smoke in the house?</label><select id="hSmokers"><option value="">Choose one…</option><option>No smokers</option><option>Yes — smokers in the house</option></select></div>
+          <div><label for="hFireAlarm">Fire / smoke alarm system</label><select id="hFireAlarm"><option value="">Choose one…</option><option>Yes — monitored alarm system</option><option>Yes — alarms, not monitored</option><option>No</option></select></div>
+          <div><label for="hBurglarAlarm">Burglar alarm system</label><select id="hBurglarAlarm"><option value="">Choose one…</option><option>Yes — monitored</option><option>Yes — not monitored</option><option>No</option></select></div>
+          <div><label for="hCameras">Security cameras</label><select id="hCameras"><option value="">Choose one…</option><option>Yes</option><option>No</option></select></div>
+        </div>
+        <p class="encourage">Almost there — alarms and cameras can earn real discounts, so it pays to mention them, just like you did.</p>
+      </section>
+
+      <!-- HOME APPLICATION — STEP 5 -->
+      <section class="app-step" data-step="5" data-flow="home" hidden>
+        <h3>Claims, current insurance, mortgage &amp; pets</h3>
+        <p class="instruct">Last set of questions. If you have insurance on the home now, a photo of that policy helps us match your coverage. And tell us about any mortgage and any animals in the home — carriers ask about both.</p>
+        <p class="app-subhead">Prior claims</p>
+        <div class="app-grid">
+          <div><label for="hClaims">Any prior claims on this home?</label><select id="hClaims"><option value="">Choose one…</option><option>No prior claims</option><option>Yes — I&rsquo;ve had a claim</option></select></div>
+          <div><label for="hClaimYear">If yes — what year, and what happened?</label><input id="hClaimYear" type="text" placeholder="e.g. 2022 — water damage from a burst pipe" /></div>
+        </div>
+        <p class="app-subhead">Current or prior insurance</p>
+        <div class="photo-grid">
+          <div class="photo-slot" data-slot="Home — current insurance declarations page">
+            <h4>Current insurance — policy page</h4><p>Photo of your current or prior home policy, or its declarations page. Skip if you don&rsquo;t have one.</p>
+            <img alt="Preview of your current home insurance policy page" />
+            <label class="cam-btn"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> Take photo<input type="file" accept="image/*" capture="environment" hidden /></label>
+            <div class="photo-status" role="status"></div>
+          </div>
+        </div>
+        <div class="app-grid" style="margin-top:1rem">
+          <div class="full"><label for="hInsPay">How is the current insurance paid?</label><select id="hInsPay"><option value="">Choose one…</option><option>I pay it myself</option><option>It&rsquo;s paid through my mortgage company (escrow)</option><option>Forced-placed by my mortgage company</option><option>I don&rsquo;t have insurance on the home right now</option></select></div>
+        </div>
+        <p class="app-subhead">Mortgage</p>
+        <div class="app-grid">
+          <div><label for="hMortgage">Is there a mortgage on the property?</label><select id="hMortgage"><option value="">Choose one…</option><option>Yes</option><option>No — owned outright</option></select></div>
+          <div><label for="hMortgageInfo">Mortgage company &amp; loan number <span style="font-weight:400;color:var(--muted-light)">(optional)</span></label><input id="hMortgageInfo" type="text" placeholder="Lender name, and loan number if you have it" /></div>
+        </div>
+        <p class="app-subhead">Animals &amp; pets</p>
+        <div class="app-grid">
+          <div><label for="hPets">Any animals or pets in the home?</label><select id="hPets"><option value="">Choose one…</option><option>No animals</option><option>Yes</option></select></div>
+          <div><label for="hPetDetails">What kind? Please name the breed or type</label><input id="hPetDetails" type="text" placeholder="e.g. One pit bull, two cats — carriers ask specifically about pit bulls, Dobermans, and any animal with a bite history" /></div>
+        </div>
+        <p class="encourage">That&rsquo;s everything a home quote needs — one quick review and you&rsquo;re done.</p>
+      </section>
+
+      <!-- HOME APPLICATION — STEP 6 (REVIEW) -->
+      <section class="app-step" data-step="6" data-flow="home" hidden>
+        <h3>Review &amp; send</h3>
+        <p class="instruct">Here&rsquo;s everything you gave us. When you tap <b>Send my application by email</b>, your email app opens with all of it written out — <b>attach the photos you just took</b> (they&rsquo;re in your photo library) and press send. A licensed agent at C Dopson Insurance Group reviews it and shops your home quote across our carriers.</p>
+        <ul class="review-list" id="reviewListHome"></ul>
+        <p class="qstatus" id="appStatusHome" role="status" aria-live="polite" style="color:var(--gold-deep)"></p>
+        <p class="encourage">You did it — a home quote built from real answers about your actual house, not guesses.</p>
+      </section>
+
+      <!-- BUSINESS APPLICATION — STEP 2 -->
+      <section class="app-step" data-step="2" data-flow="business" hidden>
+        <h3>First, the business itself</h3>
+        <p class="instruct">Start with the basics, in order: the <b>name</b> of the business, its <b>address</b>, and <b>what kind of business it is</b>. Then tell us how the business is set up, and how to reach it.</p>
+        <div class="app-grid">
+          <div><label for="bBizName">Name of the business</label><input id="bBizName" type="text" autocomplete="organization" placeholder="Legal business name" /></div>
+          <div><label for="bBizType">Type of business — what does it do?</label><input id="bBizType" type="text" placeholder="e.g. Contractor, restaurant, retail store, daycare" /></div>
+          <div class="full"><label for="bAddress">Business address</label><input id="bAddress" type="text" autocomplete="street-address" placeholder="Street address where the business is located" /></div>
+          <div><label for="bCity">City</label><input id="bCity" type="text" autocomplete="address-level2" placeholder="City" /></div>
+          <div><label for="bZip">ZIP code</label><input id="bZip" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP" /></div>
+          <div class="full"><label for="bMailing">Mailing address, if different from the business address <span style="font-weight:400;color:var(--muted-light)">(optional)</span></label><input id="bMailing" type="text" placeholder="Where the mail should go, if different" /></div>
+          <div><label for="bEntity">How is the business set up?</label><select id="bEntity"><option value="">Choose one…</option><option>Corporation</option><option>LLC</option><option>S Corporation</option><option>Partnership</option><option>Individual / sole proprietor</option></select></div>
+          <div><label for="bTaxId">EIN / Tax ID number — or Social Security number</label><input id="bTaxId" type="text" placeholder="EIN for a corporation or LLC" /><p class="field-note">For a corporation, LLC, S corp, or partnership, give the EIN / Tax ID number. If you are an individual / sole proprietor, we prefer your Social Security number for the application.</p></div>
+          <div><label for="bPhone">Business telephone number</label><input id="bPhone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" /></div>
+          <div><label for="bEmail">Business email</label><input id="bEmail" type="email" autocomplete="email" placeholder="you@yourbusiness.com" /></div>
+          <div class="full"><label for="bWebsite">Business website <span style="font-weight:400;color:var(--muted-light)">(optional)</span></label><input id="bWebsite" type="text" inputmode="url" placeholder="e.g. www.yourbusiness.com" /></div>
+        </div>
+        <p class="encourage">That&rsquo;s the foundation every carrier starts from — name, address, and what the business does. Nicely done.</p>
+      </section>
+
+      <!-- BUSINESS APPLICATION — STEP 3 -->
+      <section class="app-step" data-step="3" data-flow="business" hidden>
+        <h3>The owner&rsquo;s driver&rsquo;s license</h3>
+        <p class="instruct">Take a photo of the <b>front of the owner&rsquo;s driver&rsquo;s license</b>. Carriers need it because it shows the owner&rsquo;s <b>home address</b> — which is different from the business mailing address — and both addresses belong on the application. Lay it flat in good light, all four corners in the picture.</p>
+        <div class="photo-grid">
+          <div class="photo-slot" data-slot="Business — owner license front">
+            <h4>Owner&rsquo;s license — front only</h4><p>The side with the owner&rsquo;s photo, license number, and home address. No back needed.</p>
+            <img alt="Preview of the business owner's driver's license" />
+            <label class="cam-btn"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg> Take photo<input type="file" accept="image/*" capture="environment" hidden /></label>
+            <div class="photo-status" role="status"></div>
+          </div>
+        </div>
+        <div class="app-grid" style="margin-top:1rem">
+          <div><label for="bOwnerName">Owner&rsquo;s full name</label><input id="bOwnerName" type="text" autocomplete="name" placeholder="Owner&rsquo;s name, as on the license" /></div>
+          <div><label for="bOwnerHome">Owner&rsquo;s home address</label><input id="bOwnerHome" type="text" autocomplete="street-address" placeholder="The home address on the license" /></div>
+        </div>
+        <p class="encourage">Good — with the owner identified, the carriers can actually underwrite this. On to your people.</p>
+      </section>
+
+      <!-- BUSINESS APPLICATION — STEP 4 -->
+      <section class="app-step" data-step="4" data-flow="business" hidden>
+        <h3>Your people, your coverage &amp; your filings</h3>
+        <p class="instruct">Tell us about employees and where the business stands today. If you&rsquo;re a corporation, note the filing question — starting in <b>2027</b>, corporations must file an <b>annual report every year</b> and keep a <b>tax clearance</b> current.</p>
+        <div class="app-grid">
+          <div><label for="bEmployees">Does the business have employees?</label><select id="bEmployees"><option value="">Choose one…</option><option>Yes</option><option>No — just the owner(s)</option></select></div>
+          <div><label for="bEmpCount">If so, how many employees?</label><input id="bEmpCount" type="text" inputmode="numeric" placeholder="e.g. 4 full-time, 2 part-time" /></div>
+          <div><label for="bWC">Do you currently have workers&rsquo; compensation insurance?</label><select id="bWC"><option value="">Choose one…</option><option>Yes</option><option>No</option><option>Not sure</option><option>No employees — not applicable</option></select></div>
+          <div><label for="bInsured">Do you currently have insurance on the business?</label><select id="bInsured"><option value="">Choose one…</option><option>Yes</option><option>No</option></select></div>
+          <div class="full"><label for="bInsurer">If yes — which company, and when does it renew? <span style="font-weight:400;color:var(--muted-light)">(optional — a photo of that policy can go in the last step&rsquo;s email)</span></label><input id="bInsurer" type="text" placeholder="e.g. Hiscox, renews March 2027" /></div>
+          <div class="full"><label for="bFiling">If you are a corporation — are your corporation filings current?</label><select id="bFiling"><option value="">Choose one…</option><option>Yes — filings and tax clearance are current</option><option>No — I need to catch up</option><option>Not sure</option><option>Not a corporation</option></select><p class="field-note">Starting in 2027, corporations must be filed every year — the annual report — along with tax clearance. If yours needs catching up, tell us and we can point you to help.</p></div>
+        </div>
+        <p class="encourage">Almost there — employees and current coverage are what carriers price first, and you just handled both.</p>
+      </section>
+
+      <!-- BUSINESS APPLICATION — STEP 5 -->
+      <section class="app-step" data-step="5" data-flow="business" hidden>
+        <h3>Vehicles, liability limits &amp; property</h3>
+        <p class="instruct">Last questions: vehicles the business owns, the liability limits you want, and whether you want the business&rsquo;s property covered too.</p>
+        <div class="app-grid">
+          <div><label for="bVehicles">Does the business own vehicles?</label><select id="bVehicles"><option value="">Choose one…</option><option>Yes</option><option>No</option></select></div>
+          <div><label for="bVehicleDetails">If yes — what vehicles? <span style="font-weight:400;color:var(--muted-light)">(year, make, model)</span></label><input id="bVehicleDetails" type="text" placeholder="e.g. 2021 Ford Transit van, 2019 Chevy Silverado" /></div>
+          <div><label for="bLimits">What limits of liability are you interested in?</label><select id="bLimits"><option value="">Choose one…</option><option>$300,000</option><option>$500,000</option><option>$1,000,000</option><option>$2,000,000</option><option>Not sure — advise me</option></select></div>
+          <div><label for="bPropCov">Do you want property coverage for the business as well?</label><select id="bPropCov"><option value="">Choose one…</option><option>Yes — cover the building / equipment / inventory</option><option>No — liability only</option><option>Not sure — advise me</option></select></div>
+          <div class="full"><label for="bOwnsProp">Does the business own the property where it&rsquo;s located?</label><select id="bOwnsProp"><option value="">Choose one…</option><option>Yes — the business owns the property</option><option>No — we rent or lease the space</option></select></div>
+          <div class="full"><label for="bPropAddress">If the business owns property — where is it? <span style="font-weight:400;color:var(--muted-light)">(if different from the business address)</span></label><input id="bPropAddress" type="text" placeholder="Property address, if different" /></div>
+        </div>
+        <p class="encourage">That&rsquo;s everything a business quote needs to get started — one quick review and you&rsquo;re done.</p>
+      </section>
+
+      <!-- BUSINESS APPLICATION — STEP 6 (REVIEW) -->
+      <section class="app-step" data-step="6" data-flow="business" hidden>
+        <h3>Review &amp; send</h3>
+        <p class="instruct">Here&rsquo;s everything you gave us. When you tap <b>Send my application by email</b>, your email app opens with all of it written out — <b>attach the photo of the owner&rsquo;s license</b> (it&rsquo;s in your photo library) and press send. A licensed agent at C Dopson Insurance Group reviews it and shops your business quote across our carriers.</p>
+        <ul class="review-list" id="reviewListBiz"></ul>
+        <p class="qstatus" id="appStatusBiz" role="status" aria-live="polite" style="color:var(--gold-deep)"></p>
+        <p class="encourage">You did it — a business quote that starts from your real operation, not a guess.</p>
+      </section>
+
+      <!-- STEP 6 — THANK YOU -->
+      <section class="app-step thank-you" data-step="ty" data-flow="all" hidden>
+        <div class="thank-check" aria-hidden="true">✓</div>
+        <h3>Thank you for your submission!</h3>
+        <p class="instruct" id="thankYouText">Thank you — your application is on its way. Your email app is opening with everything written out; attach the photos you took and press send there to complete your submission. A licensed agent at C Dopson Insurance Group will review it, shop it across our carriers, and reach out at the phone number you gave us.</p>
+        <p class="encourage">We appreciate you trusting Insurance Universe with your coverage. Agency hours are Monday to Friday, 10 AM – 5 PM — evenings and weekends by appointment.</p>
+        <div style="text-align:center;margin-top:1.2rem">
+          <button class="btn btn-gold" type="button" id="thankYouDone">Done — close</button>
+        </div>
+      </section>
+
+      <div class="app-nav">
+        <button class="btn btn-ghost" type="button" id="appBack" style="color:var(--ink);border-color:var(--line-light);background:var(--paper-card)" hidden>← Back</button>
+        <span class="spacer"></span>
+        <button class="btn btn-navy" type="button" id="appNext">Continue →</button>
+        <button class="btn btn-gold" type="button" id="appSend" hidden>Send my application by email →</button>
+      </div>
+
+      <div class="ask-box">
+        <h4>Ask Christine</h4>
+        <div class="ask-chips">
+          <button class="mini-btn ask-chip" type="button">What photos do I need?</button>
+          <button class="mini-btn ask-chip" type="button">What is a declarations page?</button>
+          <button class="mini-btn ask-chip" type="button">How long does this take?</button>
+          <button class="mini-btn ask-chip" type="button">What happens after I send it?</button>
+          <button class="mini-btn ask-chip" type="button">Can someone just call me?</button>
+          <button class="mini-btn ask-chip" type="button">What does comprehensive cover?</button>
+          <button class="mini-btn ask-chip" type="button">What is a deductible?</button>
+          <button class="mini-btn ask-chip" type="button">Do I need workers&rsquo; comp?</button>
+        </div>
+        <div class="ask-row">
+          <input id="askInput" type="text" placeholder="Type your question…" aria-label="Ask Christine a question" />
+          <button class="btn btn-navy btn-small" type="button" id="askBtn">Ask</button>
+        </div>
+        <div class="ask-answer" id="askAnswer" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<audio id="welcomeAudio" src="assets/welcome.mp3" preload="auto"></audio>
+<audio id="walletAudio" src="assets/wallet-tip.mp3" preload="auto"></audio>
+<audio id="voiceAudio" preload="auto"></audio>
+
+<script>
+(function(){
+  "use strict";
+  var canvas = document.getElementById('starfield');
+  var ctx = canvas.getContext('2d');
+  var flash = document.getElementById('warpFlash');
+  var caption = document.getElementById('warpCaption');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused = false;
+  var W = 0, H = 0, DPR = 1, stars = [];
+  var speed = 0.35, targetSpeed = 0.35, warpUntil = 0, raf = null;
+
+  var COLORS = ['#ffffff','#ffffff','#ffe9a8','#ffd97a','#e9c35c','#cfe0ff'];
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+  }
+  function seed(){
+    var count = Math.round(Math.min(240, Math.max(90, (W * H) / 9000)));
+    stars = [];
+    for (var i = 0; i < count; i++){
+      stars.push({
+        x: (Math.random() * 2 - 1),
+        y: (Math.random() * 2 - 1),
+        z: Math.random() * 0.9 + 0.1,
+        c: COLORS[Math.floor(Math.random() * COLORS.length)],
+        s: Math.random() * 0.7 + 0.3
+      });
+    }
+  }
+  function draw(now){
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2;
+    var maxR = Math.sqrt(cx * cx + cy * cy);
+    // ease speed toward target; warp decays back to cruise
+    if (now > warpUntil && targetSpeed > 0.35) targetSpeed = 0.35;
+    speed += (targetSpeed - speed) * 0.055;
+    var warping = speed > 2.2;
+    for (var i = 0; i < stars.length; i++){
+      var st = stars[i];
+      var px = cx + (st.x / st.z) * cx * 0.62;
+      var py = cy + (st.y / st.z) * cy * 0.62;
+      st.z -= speed * 0.0035 * st.s;
+      if (st.z <= 0.06 || px < -30 || px > W + 30 || py < -30 || py > H + 30){
+        st.x = (Math.random() * 2 - 1); st.y = (Math.random() * 2 - 1); st.z = 1;
+        continue;
+      }
+      var nx = cx + (st.x / st.z) * cx * 0.62;
+      var ny = cy + (st.y / st.z) * cy * 0.62;
+      var dist = Math.sqrt((nx - cx) * (nx - cx) + (ny - cy) * (ny - cy)) / maxR;
+      var size = Math.max(0.6, (1.05 - st.z) * 2.6 * st.s);
+      var alpha = Math.min(1, 0.25 + dist * 1.1);
+      ctx.strokeStyle = st.c; ctx.fillStyle = st.c;
+      ctx.globalAlpha = alpha;
+      if (warping){
+        ctx.lineWidth = size * 0.9;
+        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(nx, ny); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(nx, ny, size * 0.55, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (!paused) raf = requestAnimationFrame(draw);
+  }
+  function start(){
+    if (raf || paused) return;
+    if (reduceMotion){ drawStatic(); return; }
+    raf = requestAnimationFrame(draw);
+  }
+  function drawStatic(){
+    // single still frame for reduced motion
+    ctx.clearRect(0, 0, W, H);
+    var cx = W / 2, cy = H / 2;
+    for (var i = 0; i < stars.length; i++){
+      var st = stars[i];
+      var x = cx + (st.x / st.z) * cx * 0.62, y = cy + (st.y / st.z) * cy * 0.62;
+      ctx.globalAlpha = 0.75; ctx.fillStyle = st.c;
+      ctx.beginPath(); ctx.arc(x, y, 1.1 * st.s, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ----- Sound: an original fanfare + spoken welcome, only ever started by a click -----
+  var soundOn = true, welcomed = false, audioCtx = null, fanfareBus = null, welcomeTimer = null;
+  var welcomeAudio = document.getElementById('welcomeAudio');
+  var walletAudio = document.getElementById('walletAudio');
+  var voiceAudio = document.getElementById('voiceAudio');
+  function ensureCtx(){
+    if (!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function brass(freq, t, dur, vol){
+    var o1 = audioCtx.createOscillator(), o2 = audioCtx.createOscillator(), g = audioCtx.createGain(), f = audioCtx.createBiquadFilter();
+    o1.type = 'sawtooth'; o1.frequency.value = freq;
+    o2.type = 'sawtooth'; o2.frequency.value = freq; o2.detune.value = 7;
+    f.type = 'lowpass'; f.frequency.value = 1900; f.Q.value = 0.6;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.04);
+    g.gain.setValueAtTime(vol, t + Math.max(0.05, dur - 0.09));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o1.connect(f); o2.connect(f); f.connect(g); g.connect(fanfareBus);
+    o1.start(t); o2.start(t); o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  }
+  function thump(t){
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(130, t);
+    o.frequency.exponentialRampToValueAtTime(48, t + 0.28);
+    g.gain.setValueAtTime(0.5, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+    o.connect(g); g.connect(fanfareBus);
+    o.start(t); o.stop(t + 0.35);
+  }
+  function playFanfare(){
+    if (!soundOn || !ensureCtx()) return;
+    if (fanfareBus){ try{ fanfareBus.disconnect(); }catch(e){} }
+    fanfareBus = audioCtx.createGain(); fanfareBus.gain.value = 0.9; fanfareBus.connect(audioCtx.destination);
+    var t = audioCtx.currentTime + 0.03;
+    // An original heroic motif in C major, composed for this page in the spirit of classic space-adventure TV fanfares
+    var G4 = 392.00, C5 = 523.25, E5 = 659.25, G5 = 783.99, C4 = 261.63, E4 = 329.63, G3 = 196.00, C3 = 130.81;
+    brass(G4, t, 0.2, 0.20); brass(C5, t + 0.19, 0.2, 0.20); brass(E5, t + 0.38, 0.2, 0.20);
+    brass(G5, t + 0.57, 0.62, 0.24);
+    brass(E5, t + 1.28, 0.18, 0.20);
+    brass(G5, t + 1.47, 0.85, 0.26); brass(C5, t + 1.47, 0.85, 0.13); brass(E5, t + 1.47, 0.85, 0.13);
+    brass(C4, t, 2.3, 0.07); brass(E4, t, 2.3, 0.06); brass(G3, t, 2.3, 0.08); brass(C3, t, 2.3, 0.09);
+    thump(t); thump(t + 1.47);
+  }
+  function stopSound(){
+    if (welcomeTimer){ clearTimeout(welcomeTimer); welcomeTimer = null; }
+    [welcomeAudio, walletAudio, voiceAudio].forEach(function(a){ try{ a.pause(); a.currentTime = 0; }catch(e){} });
+    if (fanfareBus && audioCtx){
+      var b = fanfareBus; fanfareBus = null;
+      try{
+        b.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.05);
+        setTimeout(function(){ try{ b.disconnect(); }catch(e){} }, 300);
+      }catch(e){}
+    }
+  }
+  function playClip(a){
+    try{ a.currentTime = 0; var p = a.play(); if (p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+  function playClickInSound(){
+    if (!soundOn) return;
+    stopSound();
+    playFanfare();
+    if (!welcomed){
+      welcomed = true;
+      welcomeTimer = setTimeout(function(){ if (soundOn) playClip(welcomeAudio); }, 2050);
+    }
+  }
+  var soundToggle = document.getElementById('soundToggle');
+  var soundLabel = document.getElementById('soundLabel');
+  soundToggle.addEventListener('click', function(){
+    soundOn = !soundOn;
+    soundToggle.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundToggle.setAttribute('aria-label', soundOn ? 'Sound on — tap to mute' : 'Sound off — tap to unmute');
+    soundLabel.textContent = soundOn ? 'Sound on' : 'Muted';
+    if (!soundOn) stopSound();
+  });
+
+  var warpingNow = false;
+  function warpTo(targetSel, silent){
+    var el = targetSel ? document.querySelector(targetSel) : null;
+    if (!silent) playClickInSound();
+    if (reduceMotion || paused){
+      if (el) el.scrollIntoView({behavior:'auto', block:'start'});
+      return;
+    }
+    if (warpingNow) return;
+    warpingNow = true;
+    targetSpeed = 30; warpUntil = performance.now() + 950;
+    document.body.classList.add('warping');
+    flash.classList.add('on'); caption.classList.add('on');
+    setTimeout(function(){ flash.classList.remove('on'); }, 420);
+    setTimeout(function(){
+      caption.classList.remove('on');
+      document.body.classList.remove('warping');
+      if (el) el.scrollIntoView({behavior:'auto', block:'start'});
+    }, 780);
+    setTimeout(function(){ warpingNow = false; }, 1250);
+  }
+
+  document.querySelectorAll('[data-warp]').forEach(function(btn){
+    btn.addEventListener('click', function(){ warpTo(btn.getAttribute('data-target')); });
+  });
+  document.querySelectorAll('[data-scroll]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault(); warpTo(a.getAttribute('data-scroll'));
+    });
+  });
+
+  // Quote type buttons — these are application launchers, not tabs.
+  // Tapping one selects that type AND opens its guided application
+  // right away (openApp is defined below; the click happens long after
+  // this whole script has run). The selection also stays set for the
+  // quick email form underneath.
+  var selectedType = 'Business / Commercial';
+  document.querySelectorAll('.qtype').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.qtype').forEach(function(x){ x.classList.remove('chosen'); });
+      b.classList.add('chosen');
+      selectedType = b.getAttribute('data-qtype');
+      openApp(selectedType);
+    });
+  });
+
+  // Quote form -> visitor's own email app, pre-addressed to the agency
+  document.getElementById('quoteForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('qName').value.trim();
+    var phone = document.getElementById('qPhone').value.trim();
+    var msg = document.getElementById('qMsg').value.trim();
+    if (!name || !phone){
+      document.getElementById('qStatus').textContent = 'Please add your name and best phone number so we can reach you.';
+      return;
+    }
+    var subject = 'Insurance Universe quote request — ' + selectedType;
+    var body = 'Name: ' + name + '\nPhone: ' + phone + '\nType of insurance: ' + selectedType + (msg ? '\n\nDetails:\n' + msg : '') + '\n\n(Photos of my license, registration, and insurance card are attached / will follow.)';
+    document.getElementById('qStatus').textContent = 'Thank you for your submission, ' + name.split(' ')[0] + '! We appreciate it — opening your email now, just press send there and we\u2019ll take it from there.';
+    document.getElementById('walletTip').hidden = false;
+    if (soundOn){ stopSound(); }
+    warpTo(null, true);
+    setTimeout(function(){
+      window.location.href = 'mailto:theinsurancekings1@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }, reduceMotion ? 0 : 500);
+  });
+
+  // ---------- Guided application ----------
+  var overlay = document.getElementById('appOverlay');
+  var appType = 'Auto';
+  var appFlow = 'standard'; // 'standard' | 'home' | 'business'
+  var appStep = 1;
+  function totalSteps(){ return appFlow === 'standard' ? 5 : 6; }
+  var voiceOn = true;
+  var noInsurance = false;
+  var captured = {}; // slot name -> file name
+  var assistantMsg = document.getElementById('assistantMsg');
+
+  // Christine speaks in her recorded voice — the same soft,
+  // persuasive voice used for Christine in the quote app's
+  // recorded clips. Every prepared
+  // line on this page has a recording (assigned to each answer further
+  // down, next to the knowledge base); the narration and the Hear
+  // Christine buttons play those files. There is deliberately no
+  // device text-to-speech anywhere on this page — that robot voice is
+  // gone. Lines written fresh for one visitor (a live brain reply, a
+  // thank-you with their name in it) have no recording and stay
+  // text-only.
+  // Softer guidance delivery (Timothy, Dec 17, 2026): every guidance
+  // clip plays a touch slower and quieter, with pitch preserved, so
+  // Christine's instructions sound soft and unhurried — closer to her
+  // gentle welcome/introduction voice. The Home and Business step
+  // guides were also recorded fresh at that slower, softer pace.
+  function softenVoice(){
+    try{
+      voiceAudio.playbackRate = 0.93;
+      voiceAudio.defaultPlaybackRate = 0.93;
+      if ('preservesPitch' in voiceAudio) voiceAudio.preservesPitch = true;
+      voiceAudio.volume = 0.94;
+    }catch(e){}
+  }
+  function playVoice(src){
+    if (!src || !voiceOn || !soundOn) return;
+    try{
+      stopSound();
+      softenVoice();
+      voiceAudio.src = src;
+      var p = voiceAudio.play();
+      if (p && p.catch) p.catch(function(){});
+    }catch(e){}
+  }
+  function playVoiceAlways(src){
+    // An explicit Hear Christine tap is a request to listen — make
+    // sure neither toggle blocks it, the way the old Hear button did.
+    if (!src) return;
+    if (!soundOn){
+      soundOn = true;
+      soundToggle.setAttribute('aria-pressed', 'true');
+      soundToggle.setAttribute('aria-label', 'Sound on — tap to mute');
+      soundLabel.textContent = 'Sound on';
+    }
+    if (!voiceOn){
+      voiceOn = true;
+      var vt = document.getElementById('voiceToggle');
+      vt.textContent = 'Voice: On'; vt.setAttribute('aria-pressed', 'true');
+    }
+    try{
+      stopSound();
+      softenVoice();
+      voiceAudio.src = src;
+      var p = voiceAudio.play();
+      if (p && p.catch) p.catch(function(){});
+    }catch(e){}
+  }
+  function stopVoice(){ try{ voiceAudio.pause(); }catch(e){} }
+
+  var stepGuide = {
+    1: { msg: 'Welcome — I&rsquo;m Christine, and I&rsquo;ll stay right here with you until this is finished. Step one is easy: just your name and best phone number, so a licensed agent can reach you with your quote.',
+         say: 'Welcome! I am Christine, and I will stay right here with you until this application is finished. Step one is easy: just your name and your best phone number, so a licensed agent can reach you with your quote.' },
+    2: { msg: 'Now the photos — these do the heavy lifting. Take a clear photo of the <b>front</b> of your driver&rsquo;s license — only the front is needed, no back — plus the front of any other driver&rsquo;s license. Lay it flat, use good light, and keep all four corners in the picture.',
+         say: 'Now the photos. These do the heavy lifting. Take a clear photo of the front of your driver\'s license. Only the front is needed, no back. And the front of any other driver\'s license too. Lay it flat, use good light, and keep all four corners in the picture.' },
+    3: { msg: 'Next, your current insurance. A photo of your insurance ID card is good — your declarations page is even better, because it lists your vehicles and coverage exactly, so we can compare item for item. No current insurance? That&rsquo;s fine — tap the button under the photos and keep going.',
+         say: 'Next, your current insurance. A photo of your insurance ID card is good. Your declarations page is even better, because it lists your vehicles and coverage exactly, so we can compare item for item. If you do not have current insurance, that is fine. Tap the button under the photos and keep going.' },
+    4: { msg: 'Almost there. Tell me about your vehicles and drivers — and about how many miles each vehicle is driven in a year. You can type it, or tap "Speak instead" and just tell me out loud.',
+         say: 'Almost there. Tell me about your vehicles and drivers, and about how many miles each vehicle is driven in a year. You can type it, or tap Speak instead and just tell me out loud.' },
+    5: { msg: 'Look at that — you finished the hard part. Check everything over, then send it. Your email will open with everything written out; just attach the photos you took and press send. I&rsquo;ll make sure a licensed agent picks it up from there.',
+         say: 'Look at that, you finished the hard part. Check everything over, then send it. Your email will open with everything written out. Just attach the photos you took and press send, and a licensed agent will pick it up from there.' },
+    6: { msg: 'Thank you for your submission! I truly appreciate you taking the time to finish this. A licensed agent will review everything and be in touch with your quote.',
+         say: 'Thank you for your submission. I truly appreciate you taking the time to finish this. A licensed agent will review everything, and be in touch with your quote. Thank you for choosing Insurance Universe.' }
+  };
+
+  // Home application guides — Christine walks the homeowner through
+  // the ID photo, then the house itself, its systems and safety,
+  // claims, mortgage, and pets. Recorded soft and slow, like her
+  // welcome. Step 1 (contact) and the thank-you share the standard
+  // guides above.
+  var homeGuide = {
+    2: { msg: 'Let&rsquo;s start with you and the home. Take a clear photo of the front of your driver&rsquo;s license, or any photo ID that shows your home address. Then type the address of the home you want insured. Take your time — I&rsquo;m right here with you.',
+         say: 'Let\'s start with you and the home. Take a clear photo of the front of your driver\'s license, or any photo ID that shows your home address. Then type the address of the home you want insured. Take your time. I am right here with you.' },
+    3: { msg: 'Now tell me about the home itself. What year was the home built — how old is the house? How many bedrooms and bathrooms does it have? Is the basement finished? What kind of heat do you have — gas, electric, or oil? And how old is the roof, and what kind is it? Just answer what you know, and skip what you don&rsquo;t.',
+         say: 'Now tell me about the home itself. What year was the home built? How old is the house? How many bedrooms and bathrooms does it have? Is the basement finished? What kind of heat do you have, gas, electric, or oil? And how old is the roof, and what kind is it? Just answer what you know, and skip what you don\'t.' },
+    4: { msg: 'Next, a few questions about the inside of the home — especially updates to the home&rsquo;s systems. When was the last time you had major plumbing work done? When was the electrical system last updated — a new panel, or rewiring? Are there any leaks right now? What kind of air do you have — central air, window units, or fans? Are there handrails on the steps? Does anyone smoke in the house? And tell me about your alarms and cameras. These details help the carrier price your home fairly.',
+         say: 'Next, a few questions about the inside of the home, especially updates to the home\'s systems. When was the last time you had major plumbing work done? When was the electrical system last updated, a new panel, or rewiring? Are there any leaks right now? What kind of air do you have, central air, window units, or fans? Are there handrails on the steps? Does anyone smoke in the house? And tell me about your alarms and cameras. These details help the carrier price your home fairly.' },
+    5: { msg: 'Almost done. Have you had any claims on the home? If so, tell me the year and what happened. If you have insurance now, take a photo of that policy page. Tell me whether you pay for it yourself, or through your mortgage. If there is a mortgage, you can share the lender&rsquo;s information. And last, tell me about any animals in the home, especially dogs like pit bulls or Dobermans. You&rsquo;re doing wonderfully.',
+         say: 'Almost done. Have you had any claims on the home? If so, tell me the year, and what happened. If you have insurance now, take a photo of that policy page. Tell me whether you pay for it yourself, or through your mortgage. If there is a mortgage, you can share the lender information. And last, tell me about any animals in the home, especially dogs like pit bulls or Dobermans. You are doing wonderfully.' },
+    6: { msg: 'Look at that — you finished the hard part. Check everything over, then send it. Your email will open with everything written out; just attach the photos you took and press send, and a licensed agent will take it from there. Thank you for trusting us with your home.',
+         say: 'Look at that, you finished the hard part. Please check everything over, then send it. Your email will open with everything written out. Just attach the photos you took, and press send, and a licensed agent will take it from there. Thank you for trusting us with your home.' }
+  };
+
+  // Business application guides — in proper order: the business,
+  // the owner's license, employees and filings, then vehicles,
+  // limits, and property.
+  var bizGuide = {
+    2: { msg: 'Let&rsquo;s start with the business itself. Tell me the name of the business, its address, and what kind of work it does. Choose what kind of business it is — a corporation, an LLC, an S corporation, a partnership, or just you as an individual. If it&rsquo;s a company, give me the EIN, the tax ID number. If you&rsquo;re an individual, we prefer your Social Security number for the application. Add the business phone, email, and website, and we&rsquo;ll keep moving, nice and easy.',
+         say: 'Let\'s start with the business itself. Tell me the name of the business, its address, and what kind of work it does. Choose what kind of business it is, a corporation, an L L C, an S corporation, a partnership, or just you as an individual. If it is a company, give me the employer I D number, the tax I D. If you are an individual, we prefer your Social Security number for the application. Add the business phone, email, and website, and we will keep moving, nice and easy.' },
+    3: { msg: 'Now the owner. Take a clear photo of the front of the owner&rsquo;s driver&rsquo;s license. That shows the owner&rsquo;s home address, which is different from the business mailing address, and the carriers need to see both. Then type the owner&rsquo;s name and home address below.',
+         say: 'Now the owner. Take a clear photo of the front of the owner\'s driver\'s license. That shows the owner\'s home address, which is different from the business mailing address, and the carriers need to see both. Then type the owner\'s name and home address below.' },
+    4: { msg: 'Next, your people, and where the business stands. Do you have employees, and if so, how many? Do you have workers&rsquo; compensation insurance now? Do you have insurance on the business today? And if you&rsquo;re a corporation, are your filings current? Starting in 2027, corporations file an annual report every year, and need a tax clearance. Just answer what you know.',
+         say: 'Next, your people, and where the business stands. Do you have employees, and if so, how many? Do you have workers\' compensation insurance now? Do you have insurance on the business today? And if you are a corporation, are your filings current? Starting in twenty twenty seven, corporations file an annual report every year, and need a tax clearance. Just answer what you know.' },
+    5: { msg: 'Almost there. Does the business own any vehicles? What limits of liability are you interested in? Would you like property coverage for the business too? And does the business own the property where it&rsquo;s located? Tell me what you know, and a licensed agent will help with the rest.',
+         say: 'Almost there. Does the business own any vehicles? What limits of liability are you interested in? Would you like property coverage for the business too? And does the business own the property where it is located? Tell me what you know, and a licensed agent will help with the rest.' },
+    6: { msg: 'You did it. Look everything over, then send it. Your email will open with everything written out; just attach the photo of the owner&rsquo;s license and press send, and a licensed agent will review it and shop your quote. Thank you for trusting us with your business.',
+         say: 'You did it. Please look everything over, then send it. Your email will open with everything written out. Just attach the photo of the owner\'s license, and press send, and a licensed agent will review it and shop your quote. Thank you for trusting us with your business.' }
+  };
+  function guideFor(n){
+    var total = totalSteps();
+    if (n === 1) return stepGuide[1];
+    if (n === total + 1) return stepGuide[6]; // shared thank-you
+    if (appFlow === 'home') return homeGuide[n] || stepGuide[n];
+    if (appFlow === 'business') return bizGuide[n] || stepGuide[n];
+    return stepGuide[n];
+  }
+
+  function showStep(n){
+    appStep = n;
+    var total = totalSteps();
+    var isTY = (n === total + 1);
+    document.querySelectorAll('.app-step').forEach(function(s){
+      var ds = s.getAttribute('data-step');
+      var flow = s.getAttribute('data-flow') || 'all';
+      var flowOk = (flow === 'all' || flow === appFlow || n === 1);
+      if (isTY){ s.hidden = (ds !== 'ty'); return; }
+      s.hidden = !(flowOk && parseInt(ds, 10) === n);
+    });
+    document.getElementById('appBar').style.width = Math.min(Math.round(n / total * 100), 100) + '%';
+    document.getElementById('appProgressLabel').textContent = isTY ? 'Submitted — thank you!' : 'Step ' + n + ' of ' + total + (n === total ? ' — you made it to the finish' : '');
+    document.getElementById('appBack').hidden = (n === 1 || isTY);
+    document.getElementById('appNext').hidden = (n >= total);
+    document.getElementById('appSend').hidden = (n !== total);
+    var g = guideFor(n);
+    assistantMsg.innerHTML = g.msg;
+    playVoice(g.clip);
+    if (n === total) buildReview();
+    overlay.scrollTop = 0;
+  }
+
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function buildReview(){
+    var rows = [];
+    function row(k,v){ if (v) rows.push('<li><b>' + k + '</b>' + v.replace(/</g,'&lt;') + '</li>'); }
+    function photosRow(){
+      var photoNames = Object.keys(captured);
+      row('Photos taken', photoNames.length ? photoNames.map(function(k){ return k + ' (' + captured[k] + ')'; }).join('; ') : 'None yet — you can still go back and add them.');
+    }
+    row('Type of insurance', appType);
+    row('Name', val('aName'));
+    row('Phone', val('aPhone'));
+    row('Email', val('aEmail'));
+    if (appFlow === 'home'){
+      row('Home address', [val('hAddress'), val('hCity'), val('hZip')].filter(Boolean).join(', '));
+      photosRow();
+      row('Year built / age of home', val('hYearBuilt'));
+      row('Bedrooms', val('hBeds'));
+      row('Bathrooms', val('hBaths'));
+      row('Basement', val('hBasement'));
+      row('Heating', val('hHeat'));
+      row('Roof age', val('hRoofAge'));
+      row('Roof type', val('hRoofType'));
+      row('Last major plumbing work', val('hPlumbing'));
+      row('Electrical updates', val('hElectrical'));
+      row('Current leaks', val('hLeaks'));
+      row('Leak details', val('hLeakDetails'));
+      row('Air conditioning', val('hAC'));
+      row('Handrails on steps', val('hHandrails'));
+      row('Smokers in the house', val('hSmokers'));
+      row('Fire / smoke alarms', val('hFireAlarm'));
+      row('Burglar alarm', val('hBurglarAlarm'));
+      row('Security cameras', val('hCameras'));
+      row('Prior claims', val('hClaims'));
+      row('Claim year & what happened', val('hClaimYear'));
+      row('How current insurance is paid', val('hInsPay'));
+      row('Mortgage on the property', val('hMortgage'));
+      row('Mortgage company & loan number', val('hMortgageInfo'));
+      row('Animals / pets', val('hPets'));
+      row('Animal details (breed / type)', val('hPetDetails'));
+      document.getElementById('reviewListHome').innerHTML = rows.join('');
+      return;
+    }
+    if (appFlow === 'business'){
+      row('Business name', val('bBizName'));
+      row('Type of business', val('bBizType'));
+      row('Business address', [val('bAddress'), val('bCity'), val('bZip')].filter(Boolean).join(', '));
+      row('Mailing address (if different)', val('bMailing'));
+      row('Business structure', val('bEntity'));
+      row('EIN / Tax ID or SSN', val('bTaxId'));
+      row('Business phone', val('bPhone'));
+      row('Business email', val('bEmail'));
+      row('Business website', val('bWebsite'));
+      photosRow();
+      row('Owner name', val('bOwnerName'));
+      row('Owner home address', val('bOwnerHome'));
+      row('Has employees', val('bEmployees'));
+      row('Number of employees', val('bEmpCount'));
+      row('Workers\u2019 comp now', val('bWC'));
+      row('Currently insured', val('bInsured'));
+      row('Current insurer & renewal', val('bInsurer'));
+      row('Corporation filings current', val('bFiling'));
+      row('Business owns vehicles', val('bVehicles'));
+      row('Vehicles', val('bVehicleDetails'));
+      row('Liability limits wanted', val('bLimits'));
+      row('Property coverage wanted', val('bPropCov'));
+      row('Business owns its property', val('bOwnsProp'));
+      row('Owned property address', val('bPropAddress'));
+      document.getElementById('reviewListBiz').innerHTML = rows.join('');
+      return;
+    }
+    photosRow();
+    row('Current insurance', noInsurance ? 'None — first policy / currently uninsured' : (captured['Insurance ID card'] || captured['Declarations page'] ? 'Photos provided' : 'Not stated'));
+    row('Drivers', val('aDrivers'));
+    row('Vehicles', val('aVehicles'));
+    row('Vehicles, drivers & miles', val('aDetails'));
+    document.getElementById('reviewList').innerHTML = rows.join('');
+  }
+
+  function openApp(type){
+    appType = type || 'Business / Commercial';
+    // Home and Business get their own dedicated applications, with
+    // their own questions in proper order; every other type uses the
+    // standard photo-first flow.
+    appFlow = (appType === 'Home / Property') ? 'home' : (appType === 'Business / Commercial') ? 'business' : 'standard';
+    document.getElementById('appTitle').textContent = appType + ' application';
+    // The Ask Christine shortcuts follow the application that is open —
+    // the Home application asks home questions, not auto ones.
+    var chipSets = {
+      home: ['What photos do I need?', 'What is a declarations page?', 'How long does this take?', 'What happens after I send it?', 'Can someone just call me?', 'What does homeowners insurance cover?', 'Do I need flood insurance?', 'What is a deductible?'],
+      business: ['What photos do I need?', 'What is a declarations page?', 'How long does this take?', 'What happens after I send it?', 'Can someone just call me?', 'Do I need workers\u2019 comp?', 'What is a business owners policy?', 'What does general liability cover?'],
+      standard: ['What photos do I need?', 'What is a declarations page?', 'How long does this take?', 'What happens after I send it?', 'Can someone just call me?', 'What does comprehensive cover?', 'What is a deductible?', 'Do I need workers\u2019 comp?']
+    };
+    var chipsForFlow = chipSets[appFlow] || chipSets.standard;
+    document.querySelectorAll('.ask-chip').forEach(function(chip, i){ if (chipsForFlow[i]) chip.textContent = chipsForFlow[i]; });
+    // Adapt the standard flow's photo/details steps for non-auto types
+    var isAuto = /auto|trucking/i.test(appType);
+    var s2 = document.querySelector('.app-step[data-flow="standard"][data-step="2"]');
+    if (s2) s2.querySelector('h3').textContent = isAuto ? 'Take a photo of the front of your driver\u2019s license' : 'Take photos of your photo ID';
+    var s4 = document.querySelector('.app-step[data-flow="standard"][data-step="4"]');
+    if (s4) s4.querySelector('h3').textContent = isAuto ? 'Tell us about your vehicles and drivers' : 'Tell us what you need covered';
+    overlay.hidden = false;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    showStep(1);
+    var nameEl = document.getElementById('aName');
+    if (nameEl) nameEl.focus({preventScroll:true});
+  }
+  function closeApp(){
+    stopVoice();
+    overlay.classList.remove('open');
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+  }
+  document.getElementById('appClose').addEventListener('click', closeApp);
+  overlay.addEventListener('click', function(e){ if (e.target === overlay) closeApp(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.classList.contains('open')) closeApp(); });
+
+  document.querySelectorAll('[data-open-app]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); openApp(el.getAttribute('data-open-app')); });
+  });
+  // Wallet setup: the button takes the visitor straight into the
+  // application as a callback request — the agency calls them back and
+  // sets the wallet up with them.
+  document.getElementById('walletSetupBtn').addEventListener('click', function(){
+    selectedType = 'Request a callback';
+    document.querySelectorAll('.qtype').forEach(function(x){
+      x.classList.toggle('chosen', x.getAttribute('data-qtype') === 'Request a callback');
+    });
+    var msgEl = document.getElementById('qMsg');
+    if (!msgEl.value.trim()) msgEl.value = 'Please set up my My Insurance wallet.';
+    openApp('Request a callback');
+  });
+
+  document.getElementById('voiceToggle').addEventListener('click', function(){
+    voiceOn = !voiceOn;
+    this.textContent = voiceOn ? 'Voice: On' : 'Voice: Off';
+    this.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
+    if (!voiceOn) stopVoice(); else playVoice(guideFor(appStep).clip);
+  });
+  document.getElementById('speakAgain').addEventListener('click', function(){
+    if (!voiceOn){ voiceOn = true; var vt = document.getElementById('voiceToggle'); vt.textContent = 'Voice: On'; vt.setAttribute('aria-pressed','true'); }
+    playVoice(guideFor(appStep).clip);
+  });
+
+  document.getElementById('appNext').addEventListener('click', function(){
+    if (appStep === 1){
+      var nm = document.getElementById('aName').value.trim();
+      var ph = document.getElementById('aPhone').value.trim();
+      if (!nm || !ph){
+        assistantMsg.innerHTML = 'We&rsquo;re almost moving — I just need your <b>name</b> and <b>best phone number</b> first, so the agent who shops your quote can actually reach you. Fill those two in and tap Continue.';
+        playVoice(VOICE_CLIPS.validation);
+        (!nm ? document.getElementById('aName') : document.getElementById('aPhone')).focus();
+        return;
+      }
+    }
+    if (appStep < totalSteps()) showStep(appStep + 1);
+  });
+  document.getElementById('appBack').addEventListener('click', function(){ if (appStep > 1) showStep(appStep - 1); });
+
+  // Photo capture with preview
+  document.querySelectorAll('.photo-slot').forEach(function(slot){
+    var input = slot.querySelector('input[type="file"]');
+    var img = slot.querySelector('img');
+    var status = slot.querySelector('.photo-status');
+    var slotName = slot.getAttribute('data-slot');
+    input.addEventListener('change', function(){
+      var f = input.files && input.files[0];
+      if (!f) return;
+      captured[slotName] = f.name;
+      try{ img.src = URL.createObjectURL(f); }catch(e){}
+      slot.classList.add('done'); slot.classList.add('has-img');
+      status.textContent = '✓ Got it — ' + slotName + ' photo saved. You can retake it any time.';
+      assistantMsg.innerHTML = 'That photo looks saved — nice and done. Keep going: every clear photo you add here makes your quote faster and more accurate.';
+      playVoice(PHOTO_CLIPS[slotName]);
+    });
+  });
+
+  document.getElementById('noInsuranceBtn').addEventListener('click', function(){
+    noInsurance = !noInsurance;
+    this.setAttribute('aria-pressed', noInsurance ? 'true' : 'false');
+    document.getElementById('noInsuranceNote').textContent = noInsurance ? 'Noted — no current insurance. Just continue to the next step.' : '';
+    if (noInsurance){
+      assistantMsg.innerHTML = 'No problem at all — plenty of our customers start fresh. Just tap Continue and tell me about your vehicles in the next step.';
+      playVoice(VOICE_CLIPS.noInsurance);
+    }
+  });
+
+  // Dictation for free-text boxes — any button with data-dictate
+  // fills the textarea named by that attribute; its note is the
+  // sibling .dictate-note span.
+  document.querySelectorAll('[data-dictate]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var wrap = btn.parentNode;
+      var note = wrap ? wrap.querySelector('.dictate-note') : null;
+      var box = document.getElementById(btn.getAttribute('data-dictate'));
+      if (!note || !box) return;
+      if (!SR){ note.textContent = 'Voice typing isn\u2019t available in this browser — typing works just fine.'; return; }
+      var rec = new SR(); rec.lang = 'en-US'; rec.interimResults = false;
+      note.textContent = 'Listening… speak now.';
+      playVoice(VOICE_CLIPS.dictate);
+      rec.onresult = function(ev){
+        var text = ev.results[0][0].transcript;
+        box.value = (box.value ? box.value + ' ' : '') + text;
+        note.textContent = 'Added what you said — check it over, then Continue.';
+      };
+      rec.onerror = function(){ note.textContent = 'I couldn\u2019t hear that — try again, or type it in.'; };
+      rec.onend = function(){ if (note.textContent === 'Listening… speak now.') note.textContent = ''; };
+      try{ rec.start(); }catch(e){}
+    });
+  });
+
+  // Ask Christine — approved answers, spoken and written
+  var askAnswers = [
+    { k: ['photo','license','licence','picture','camera'], a: 'You need three kinds of photos: the front of your driver\u2019s license for every driver — front only, you do not need the back — your current insurance ID card if you have one, and — best of all — your declarations page. Tap "Take photo" at each step and your phone\u2019s camera opens right here in the application.' },
+    { k: ['declarations','dec page','declaration'], a: 'The declarations page is the page in your current policy that lists your vehicles, your drivers, and your coverage amounts. You\u2019ll find it at the front of your policy packet, or in your insurer\u2019s app or email. With it, we describe your vehicles exactly and compare your coverage item for item — no guessing.' },
+    { k: ['long','time','minutes','take'], a: 'Most people finish in about five minutes. The photos do most of the work. And you don\u2019t have to be perfect — a licensed agent reviews everything before your quote is built.' },
+    { k: ['after','send','happen','next'], a: 'After you send, a licensed agent at C Dopson Insurance Group reviews your application, shops it across the carriers we\u2019re appointed with, and contacts you at the phone number you gave us with your quote. Agency hours are Monday to Friday, 10 AM to 5 PM, evenings and weekends by appointment.' },
+    { k: ['call','phone','person','human','talk'], a: 'Of course — a person is always an option. Put your name and phone number in step one, finish or close this application, and choose "Request a callback" in the quote section — or email us at theinsurancekings1@gmail.com and ask for a call. A licensed agent will ring you.' },
+    { k: ['cost','price','much','quote cost','free'], a: 'The quote itself is free, and this application costs nothing. Your price depends on your vehicles, drivers, and coverage — that\u2019s exactly what the agent works out after you send this in, and they review it before it reaches you.' },
+    { k: ['safe','privacy','private','secure','data'], a: 'Your application opens in your own email app, addressed to our agency at theinsurancekings1@gmail.com — nothing is sent until you press send there, and your photos travel with that email from your own phone.' }
+  ];
+  function scriptedAskChristine(q){
+    var box = document.getElementById('askAnswer');
+    // In the Home application, the photo question gets the home answer —
+    // ID and current home policy — not the auto license/ID-card answer.
+    if (appFlow === 'home' && (q.indexOf('photo') !== -1 || q.indexOf('license') !== -1 || q.indexOf('licence') !== -1 || q.indexOf('picture') !== -1 || q.indexOf('camera') !== -1)){
+      box.textContent = 'For a home quote, the photos are simple: the front of your driver\u2019s license or photo ID that shows the home address — front only, no back needed — a co-owner\u2019s ID if there is one, and, if you have insurance on the home now, a photo of that policy or its declarations page. Tap "Take photo" at each step and your phone\u2019s camera opens right here in the application.';
+      box.classList.add('show');
+      playVoice(askAnswers[0].clip);
+      return;
+    }
+    var kbEntry = findChristineAnswer(q);
+    var found = kbEntry ? kbEntry.a : null;
+    var foundClip = kbEntry ? kbEntry.clip : null;
+    for (var i = 0; !found && i < askAnswers.length; i++){
+      for (var j = 0; j < askAnswers[i].k.length; j++){
+        if (q.indexOf(askAnswers[i].k[j]) !== -1){ found = askAnswers[i].a; foundClip = askAnswers[i].clip; break; }
+      }
+      if (found) break;
+    }
+    if (!found){
+      found = 'That\u2019s a good question — and I don\u2019t want to guess at the answer. Leave it with a licensed agent: finish this application and add your question in the last step\u2019s details, or email us at theinsurancekings1@gmail.com and we\u2019ll answer it directly. Meanwhile, you\u2019re doing great — let\u2019s keep this moving.';
+      foundClip = VOICE_CLIPS.askFallback;
+    }
+    box.textContent = found;
+    box.classList.add('show');
+    playVoice(foundClip);
+  }
+  var askBusy = false;
+  function askChristine(){
+    var q = document.getElementById('askInput').value.trim().toLowerCase();
+    var box = document.getElementById('askAnswer');
+    if (!q || askBusy) return;
+    // Same live brain as the page chat — one shared session, so this
+    // conversation and the chat panel keep each other's context. The
+    // brain wiring (askBrain, brainDown) is defined with the chat
+    // below; by the time anyone can tap Ask, it is ready. If the brain
+    // is unreachable, the prepared answers above take over.
+    if (typeof askBrain !== 'function' || brainDown || !window.fetch){ scriptedAskChristine(q); return; }
+    askBusy = true;
+    box.textContent = 'Christine is thinking\u2026';
+    box.classList.add('show');
+    askBrain(q, function(reply){
+      askBusy = false;
+      box.textContent = reply;
+      box.classList.add('show');
+      // Live brain replies are written fresh for this visitor — there
+      // is no recording of them, and no device voice reads them. They
+      // stay text-only; Christine's recorded voice covers every
+      // prepared answer.
+    }, function(){
+      askBusy = false;
+      scriptedAskChristine(q);
+    });
+  }
+  document.getElementById('askBtn').addEventListener('click', askChristine);
+  document.getElementById('askInput').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); askChristine(); } });
+  document.querySelectorAll('.ask-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.getElementById('askInput').value = chip.textContent.trim();
+      askChristine();
+    });
+  });
+
+  // Send the finished application through the visitor's own email
+  document.getElementById('appSend').addEventListener('click', function(){
+    var name = val('aName');
+    var phone = val('aPhone');
+    var email = val('aEmail');
+    var photoNames = Object.keys(captured);
+    var lines;
+    function L(label, v){ return label + ': ' + (v || '—'); }
+    var photoBlock = [
+      '',
+      'Photos taken in the application (attached to this email):',
+      photoNames.length ? photoNames.map(function(k){ return '- ' + k + ': ' + captured[k]; }).join('\n') : '- None'
+    ];
+    if (appFlow === 'home'){
+      lines = [
+        'Name: ' + name,
+        'Phone: ' + phone,
+        email ? 'Email: ' + email : null,
+        'Type of insurance: ' + appType,
+        '',
+        'THE HOME',
+        L('Home address', [val('hAddress'), val('hCity'), val('hZip')].filter(Boolean).join(', ')),
+        L('Year built / age of home', val('hYearBuilt')),
+        L('Bedrooms', val('hBeds')),
+        L('Bathrooms', val('hBaths')),
+        L('Basement', val('hBasement')),
+        L('Heating', val('hHeat')),
+        L('Roof age', val('hRoofAge')),
+        L('Roof type', val('hRoofType')),
+        '',
+        'SYSTEMS & SAFETY',
+        L('Last major plumbing work', val('hPlumbing')),
+        L('Electrical updates', val('hElectrical')),
+        L('Current leaks', val('hLeaks')),
+        L('Leak details', val('hLeakDetails')),
+        L('Air conditioning', val('hAC')),
+        L('Handrails on steps', val('hHandrails')),
+        L('Smokers in the house', val('hSmokers')),
+        L('Fire / smoke alarms', val('hFireAlarm')),
+        L('Burglar alarm', val('hBurglarAlarm')),
+        L('Security cameras', val('hCameras')),
+        '',
+        'CLAIMS, INSURANCE, MORTGAGE & PETS',
+        L('Prior claims', val('hClaims')),
+        L('Claim year & what happened', val('hClaimYear')),
+        L('How current insurance is paid', val('hInsPay')),
+        L('Mortgage on the property', val('hMortgage')),
+        L('Mortgage company & loan number', val('hMortgageInfo')),
+        L('Animals / pets', val('hPets')),
+        L('Animal details (breed / type)', val('hPetDetails'))
+      ].concat(photoBlock);
+    } else if (appFlow === 'business'){
+      lines = [
+        'Name: ' + name,
+        'Phone: ' + phone,
+        email ? 'Email: ' + email : null,
+        'Type of insurance: ' + appType,
+        '',
+        'THE BUSINESS',
+        L('Business name', val('bBizName')),
+        L('Type of business', val('bBizType')),
+        L('Business address', [val('bAddress'), val('bCity'), val('bZip')].filter(Boolean).join(', ')),
+        L('Mailing address (if different)', val('bMailing')),
+        L('Business structure', val('bEntity')),
+        L('EIN / Tax ID or SSN', val('bTaxId')),
+        L('Business phone', val('bPhone')),
+        L('Business email', val('bEmail')),
+        L('Business website', val('bWebsite')),
+        '',
+        'THE OWNER',
+        L('Owner name', val('bOwnerName')),
+        L('Owner home address', val('bOwnerHome')),
+        '',
+        'EMPLOYEES, COVERAGE & FILINGS',
+        L('Has employees', val('bEmployees')),
+        L('Number of employees', val('bEmpCount')),
+        L('Workers\u2019 comp now', val('bWC')),
+        L('Currently insured', val('bInsured')),
+        L('Current insurer & renewal', val('bInsurer')),
+        L('Corporation filings current', val('bFiling')),
+        '',
+        'VEHICLES, LIMITS & PROPERTY',
+        L('Business owns vehicles', val('bVehicles')),
+        L('Vehicles', val('bVehicleDetails')),
+        L('Liability limits wanted', val('bLimits')),
+        L('Property coverage wanted', val('bPropCov')),
+        L('Business owns its property', val('bOwnsProp')),
+        L('Owned property address', val('bPropAddress'))
+      ].concat(photoBlock);
+    } else {
+      lines = [
+        'Name: ' + name,
+        'Phone: ' + phone,
+        email ? 'Email: ' + email : null,
+        'Type of insurance: ' + appType,
+        'Current insurance: ' + (noInsurance ? 'None' : 'See attached photos'),
+        'Drivers: ' + (val('aDrivers') || '—'),
+        'Vehicles: ' + (val('aVehicles') || '—'),
+        '',
+        'Vehicles, drivers & yearly miles:',
+        val('aDetails') || '—'
+      ].concat(photoBlock);
+    }
+    lines = lines.filter(function(x){ return x !== null; }).join('\n');
+    var statusEl = document.getElementById(appFlow === 'home' ? 'appStatusHome' : appFlow === 'business' ? 'appStatusBiz' : 'appStatus');
+    if (statusEl) statusEl.textContent = 'Thank you for your submission! Opening your email — attach the photos you took, then press send and we\u2019ll take it from there.';
+    var ty = document.getElementById('thankYouText');
+    if (ty){
+      ty.textContent = 'Thank you' + (name ? ', ' + name.split(' ')[0] : '') + ' — your ' + appType + ' application is ready to go. Your email app is opening with everything written out; attach the photos you took and press send there to complete your submission. A licensed agent at C Dopson Insurance Group will review it, shop it across our carriers, and reach out at the phone number you gave us.';
+    }
+    showStep(totalSteps() + 1);
+    // showStep plays Christine's recorded thank-you for step 6. (The
+    // on-screen thank-you above is personalised with the visitor's
+    // name, so it has no recording — it stays text.)
+    setTimeout(function(){
+      window.location.href = 'mailto:theinsurancekings1@gmail.com?subject=' + encodeURIComponent('Insurance Universe application — ' + appType + ' — ' + name) + '&body=' + encodeURIComponent(lines);
+    }, 1400);
+  });
+  document.getElementById('thankYouDone').addEventListener('click', closeApp);
+
+  // ---------- Christine's coverage knowledge base ----------
+  // Shared by the page chat and the Ask Christine box inside the
+  // application, so she explains coverages the same way everywhere.
+  var christineKB = [
+    { k: ['comprehensive'], a: 'Comprehensive coverage pays to repair or replace your car when it is damaged by something other than a collision — theft, vandalism, fire, hail and storm damage, flooding, a falling tree limb, or hitting an animal. It does not cover normal wear and tear or mechanical breakdowns, and your deductible usually applies. The exact list of covered events is in the policy itself.', act: { kind: 'app', type: 'Auto', label: 'Start an auto application' } },
+    { k: ['collision'], a: 'Collision coverage pays to repair or replace your own car after a crash — with another vehicle or with an object like a pole or a guardrail — no matter who was at fault. Your deductible applies first. If you have a car loan or lease, your lender almost always requires collision and comprehensive together.', act: { kind: 'app', type: 'Auto', label: 'Start an auto application' } },
+    { k: ['full coverage'], a: '\u201cFull coverage\u201d is not an official policy term — agents use it as shorthand for liability plus collision plus comprehensive on the same car. It still has limits and a deductible, and it does not cover everything, so when we quote you we spell out each part separately instead of just saying \u201cfull.\u201d', act: { kind: 'app', type: 'Auto', label: 'Start an auto application' } },
+    { k: ['uninsured', 'underinsured'], a: 'Uninsured and underinsured motorist coverage protects you when the driver who hits you has no insurance, or not enough to pay for your injuries. It can also cover a hit-and-run. Pennsylvania drivers can accept or reject parts of it in writing — we will walk you through that choice rather than let you sign it away by accident.', act: { kind: 'app', type: 'Auto', label: 'Start an auto application' } },
+    { k: ['general liability', 'slip and fall', 'slip-and-fall'], a: 'General liability protects your business when someone else is hurt or their property is damaged because of your work or your premises — the classic example is a customer who slips and falls. It covers claims, legal defense, and settlements up to your limit. It does not cover your own building or equipment (that is property coverage) or your employees\u2019 injuries (that is workers\u2019 comp).', act: { kind: 'app', type: 'Business / Commercial', label: 'Start a business application' } },
+    { k: ['bop', 'business owner', 'businessowners'], a: 'A business owners policy — a BOP — bundles the two coverages most small businesses need: general liability and commercial property for your building, equipment, and inventory. Many BOPs also include business income coverage if a covered loss forces you to close for a while. Contractors, retailers, restaurants, and offices usually start here; workers\u2019 comp is added separately.', act: { kind: 'app', type: 'Business / Commercial', label: 'Start a business application' } },
+    { k: ['workers comp', 'workers\u2019 comp', 'workmans', 'work comp', 'injured at work', 'injured on the job', 'employee hurt', 'employee injured'], a: 'Workers\u2019 compensation pays medical bills and part of the lost wages when an employee is hurt on the job, and it protects the employer from most injury lawsuits. Pennsylvania law requires nearly every employer to carry it — even with just one employee — and daycares, home-care agencies, and contractors are checked for it by the state and by their clients. Price is based on your payroll and the kind of work your people do.', act: { kind: 'app', type: 'Business / Commercial', label: 'Start a business application' } },
+    { k: ['commercial auto', 'business vehicle', 'work vehicle'], a: 'Commercial auto covers vehicles used for business — work trucks, vans, and cars driven for the company — with higher liability limits than a personal policy and options like hired and non-owned auto for employees driving their own cars on your errands. Vehicles titled to the business, or used to carry goods or passengers, generally belong on a commercial policy, not a personal one.', act: { kind: 'app', type: 'Trucking / Commercial Auto', label: 'Start a commercial auto application' } },
+    { k: ['trucking', 'nemt', 'medical transportation', 'owner-operator', 'owner operator', 'fleet', 'dot number', 'mc number', 'cargo'], a: 'Trucking and commercial auto coverage includes primary liability — with the state and federal filings handled for you — physical damage for your tractors, trailers, and box trucks, and motor truck cargo options. We also place non-emergency medical transportation (NEMT) fleets. For a quote we will need your DOT or MC number if you have one, every driver\u2019s license, and a list of vehicles with VINs.', act: { kind: 'app', type: 'Trucking / Commercial Auto', label: 'Start a trucking application' } },
+    { k: ['homeowner', 'home insurance', 'house insurance', 'home policy'], a: 'A homeowners policy covers the house itself (the dwelling), your belongings, liability if someone is hurt at your home, and additional living expenses if a covered loss forces you out while repairs are made. It does not cover flooding from rising water — that takes a separate flood policy. If you are buying, your lender will require it before closing, and we work with closing timelines every week.', act: { kind: 'app', type: 'Home / Property', label: 'Start a home application' } },
+    { k: ['renter'], a: 'Renters insurance covers your belongings — furniture, clothes, electronics — against fire, theft, and other covered losses, plus liability if someone is hurt in your unit. Your landlord\u2019s policy covers the building only, never your things. It is usually one of the least expensive policies we write, and many leases require it.', act: { kind: 'app', type: 'Home / Property', label: 'Start a renters application' } },
+    { k: ['landlord', 'lessor', 'dwelling fire', 'rental property', 'rental home'], a: 'For rental properties, a dwelling-fire or lessor\u2019s-risk policy covers the building you own, your liability as the landlord, and lost rental income after a covered loss. Your tenant still needs their own renters policy for their belongings. We place these across the Philadelphia area, including properties other carriers have declined.', act: { kind: 'app', type: 'Home / Property', label: 'Start a landlord application' } },
+    { k: ['flood'], a: 'Flood insurance covers damage from rising water — overflowing rivers, heavy rain pooling, storm surge. Standard home and business property policies exclude it, so it is a separate policy, either through the National Flood Insurance Program or a private carrier. Most NFIP policies have a 30-day waiting period, so it cannot be bought the week a storm is coming.', act: { kind: 'app', type: 'Home / Property', label: 'Start a home application' } },
+    { k: ['umbrella'], a: 'An umbrella policy adds an extra layer of liability — usually a million dollars or more — on top of your auto, home, or business liability limits, for the day a claim exceeds them. It is priced for the worst day, not the average one, and it is usually surprisingly affordable for the amount of protection it adds.' },
+    { k: ['church', 'nonprofit', 'non-profit', 'ministry', 'house of worship'], a: 'Church and nonprofit programs combine property coverage for the building and contents with liability for services, events, and ministries, and options for volunteers, directors and officers, and church vehicles. We insure the ministries and missions we know firsthand, so we will ask about your activities — schools, food programs, transportation — to place it correctly.', act: { kind: 'app', type: 'Church / Nonprofit', label: 'Start a church application' } },
+    { k: ['child care', 'childcare', 'daycare', 'day care', 'home care', 'group home', 'foster'], a: 'Child care and home care coverage is specialized: general and professional liability written for licensed care, property coverage for your center or home, and the certificates your state licensing and your clients require. Daycare centers, group homes, and home-care agencies are exactly who we built this lane for — tell us your license type and capacity and we will place it.', act: { kind: 'app', type: 'Child Care / Home Care', label: 'Start a care application' } },
+    { k: ['certificate', 'coi', 'proof of insurance', 'additional insured'], a: 'A certificate of insurance is the one-page proof of coverage that landlords, cities, and general contractors ask for before you start work. As your agent we issue them — send us who the certificate holder is and any additional-insured wording they require, and we will get it out. Customers ask us for certificates at renewal, claim, and job-start time, and it is part of the service.', act: { kind: 'app', type: 'Request a callback', label: 'Request a callback about a certificate' } },
+    { k: ['deductible'], a: 'Your deductible is the amount you pay out of your own pocket on a claim before the insurance company pays the rest. If repairs cost $3,000 and your deductible is $500, you pay $500 and the carrier pays $2,500. Choosing a higher deductible lowers your premium, but you should never pick one higher than you could actually pay on a bad day.', act: { kind: 'app', type: 'Auto', label: 'Start an application' } },
+    { k: ['premium'], a: 'Your premium is the price of the policy itself — what you pay monthly or yearly for the coverage. It is built from the risk: for auto, your drivers, vehicles, and record; for a business, your payroll, sales, and type of work; for a home, the rebuilding cost and location. That is why a real quote starts from your actual documents, not a guess — and why we shop more than one carrier with the same information.' },
+    { k: ['liability'], a: 'Liability coverage pays when you — or your business — are legally responsible for injuring someone or damaging their property. On an auto policy it pays the other party, not your own car. On a business policy it covers claims like a customer injured at your location. Pennsylvania\u2019s minimum auto limits are low, so we usually show you higher limits and let you see the price difference before you decide.', act: { kind: 'app', type: 'Auto', label: 'Start an application' } },
+    { k: ['accident', 'claim', 'crash', 'fender', 'hit my'], a: 'After an accident: first make sure everyone is safe and call 911 if anyone is hurt. Exchange names, phone numbers, and insurance information, take photos of the vehicles, the scene, and the other driver\u2019s license and insurance card, and get a police report number if officers respond. Do not admit fault at the scene. Then report it to your carrier — or call us and we will walk you through it. This is exactly what the My Insurance wallet is for: your policy numbers and cards in your hand at the scene.', act: { kind: 'app', type: 'Request a callback', label: 'Request a callback about a claim' } },
+    { k: ['auto insurance', 'car insurance', 'vehicle insurance'], a: 'Auto insurance has a few building blocks. Liability pays the other party when a crash is your fault — Pennsylvania requires it. Collision pays for your own car after a crash. Comprehensive pays for theft, vandalism, fire, hail, and hitting an animal. And uninsured motorist coverage protects you when the other driver has too little insurance. Ask me about any one of them by name, or start an application and I will walk you through the photos we need.', act: { kind: 'app', type: 'Auto', label: 'Start an auto application' } },
+    { k: ['business insurance', 'commercial insurance', 'business / commercial'], a: 'Business insurance usually starts with general liability — for injuries or property damage your business causes — and property coverage for your building, equipment, and inventory, often bundled in a business owners policy (BOP). Workers\u2019 comp is added when you have employees, and commercial auto when the business runs vehicles. Tell me what your business does and I will point you to the right application.', act: { kind: 'app', type: 'Business / Commercial', label: 'Start a business application' } },
+    { k: ['property insurance', 'home / property'], a: 'Home and property coverage includes homeowners policies for the house you live in, renters policies for your belongings, and landlord or dwelling-fire policies for rental properties. Each one covers the building or your belongings, liability if someone is hurt, and living or rental-income expenses after a covered loss. Flood damage needs its own separate policy.', act: { kind: 'app', type: 'Home / Property', label: 'Start a home application' } },
+    { k: ['wallet'], a: 'The My Insurance wallet keeps every policy you own — business, auto, home, any carrier, any agent — in one place on your phone: policy numbers, ID cards, and renewal dates, ready at the DMV, the accident scene, or the closing table. It is free for C Dopson Insurance Group customers and $5 a month for everyone else. Ask us to set yours up and we will call you to get it started.', act: { kind: 'scroll', target: '#vault', label: 'See the My Insurance wallet' } },
+    { k: ['hour', 'located', 'address', 'where are you', 'directions', 'darby', 'main street'], a: 'The office is C Dopson Insurance Group, 887 Main Street, Darby, PA 19023. Hours are Monday through Friday, 10 AM to 5 PM, with evenings and weekends by appointment. Email is theinsurancekings1@gmail.com.', act: { kind: 'scroll', target: '#visit', label: 'See office details' } },
+    { k: ['call me', 'real person', 'talk to a person', 'speak to someone', 'human', 'talk to someone', 'phone number'], a: 'A person is always an option here. Choose \u201cRequest a callback\u201d in the quote section of this page and a licensed agent will call you, or email us any time at theinsurancekings1@gmail.com. Agency hours are Monday to Friday, 10 AM to 5 PM — evenings and weekends by appointment.', act: { kind: 'app', type: 'Request a callback', label: 'Request a callback' } },
+    { k: ['quote', 'apply', 'application', 'get started', 'sign up'], a: 'Here is how a quote works with us: pick the kind of insurance in the quote section, or open the guided application and I will walk you through it — your contact information, photos of your driver\u2019s license and your current insurance card or declarations page, and a few details in your own words. A licensed agent then shops it across the carriers we are appointed with and reviews the quote before it reaches you. The quote itself is free.', act: { kind: 'app', type: 'Business / Commercial', label: 'Start an application' } },
+    { k: ['how much', 'cost', 'price', 'free', 'charge'], a: 'The quote and this application are free — you pay nothing to have us shop your coverage. What the policy itself costs depends on your drivers, vehicles, property, or business, which is exactly what the agent works out from your documents. And you will always see the reviewed quote before you decide anything.' },
+    { k: ['life insurance', 'health insurance', 'medicare'], a: 'Our applications focus on business, auto, home, church, trucking, and care coverage. For life or health insurance, ask in the callback request or email us at theinsurancekings1@gmail.com and an agent will point you the right way — and whatever policies you already own, from any company, can still live in your My Insurance wallet.', act: { kind: 'scroll', target: '#vault', label: 'See the My Insurance wallet' } },
+    { k: ['declaration', 'dec page'], a: 'The declarations page is the page in your current policy that lists your vehicles, your drivers, and your coverage amounts. You will find it at the front of your policy packet, or in your insurer\u2019s app or email. With it, we describe your vehicles exactly and compare your coverage item for item — no guessing.', act: { kind: 'app', type: 'Auto', label: 'Start an application' } },
+    { k: ['photo', 'license', 'licence', 'picture'], a: 'For the fastest, most accurate quote, send photos of three things: the front of the driver\u2019s license for every driver (front only — the back is not needed), your vehicle registration if you have it handy, and your current insurance ID card or, best of all, your declarations page. The guided application opens your phone\u2019s camera at each step.', act: { kind: 'app', type: 'Auto', label: 'Start an application' } }
+  ];
+  function findChristineAnswer(q){
+    if (!q) return null;
+    for (var i = 0; i < christineKB.length; i++){
+      for (var j = 0; j < christineKB[i].k.length; j++){
+        if (q.indexOf(christineKB[i].k[j]) !== -1) return christineKB[i];
+      }
+    }
+    return null;
+  }
+
+  // ---------- Christine’s recorded voice ----------
+  // Every prepared answer on this page has a recording in
+  // Christine’s voice — the same recorded voice as the quote
+  // app’s Christine clips — the Hear Christine buttons and the
+  // application narration play these files. There is no device
+  // text-to-speech voice anywhere on this page. Live brain
+  // replies are written fresh per visitor, so they are text-only.
+  christineKB[0].clip = 'assets/voice/kb-0-comprehensive.mp3';
+  christineKB[1].clip = 'assets/voice/kb-1-collision.mp3';
+  christineKB[2].clip = 'assets/voice/kb-2-full-coverage.mp3';
+  christineKB[3].clip = 'assets/voice/kb-3-uninsured.mp3';
+  christineKB[4].clip = 'assets/voice/kb-4-general-liability.mp3';
+  christineKB[5].clip = 'assets/voice/kb-5-bop.mp3';
+  christineKB[6].clip = 'assets/voice/kb-6-workers-comp.mp3';
+  christineKB[7].clip = 'assets/voice/kb-7-commercial-auto.mp3';
+  christineKB[8].clip = 'assets/voice/kb-8-trucking.mp3';
+  christineKB[9].clip = 'assets/voice/kb-9-homeowner.mp3';
+  christineKB[10].clip = 'assets/voice/kb-10-renter.mp3';
+  christineKB[11].clip = 'assets/voice/kb-11-landlord.mp3';
+  christineKB[12].clip = 'assets/voice/kb-12-flood.mp3';
+  christineKB[13].clip = 'assets/voice/kb-13-umbrella.mp3';
+  christineKB[14].clip = 'assets/voice/kb-14-church.mp3';
+  christineKB[15].clip = 'assets/voice/kb-15-child-care.mp3';
+  christineKB[16].clip = 'assets/voice/kb-16-certificate.mp3';
+  christineKB[17].clip = 'assets/voice/kb-17-deductible.mp3';
+  christineKB[18].clip = 'assets/voice/kb-18-premium.mp3';
+  christineKB[19].clip = 'assets/voice/kb-19-liability.mp3';
+  christineKB[20].clip = 'assets/voice/kb-20-accident.mp3';
+  christineKB[21].clip = 'assets/voice/kb-21-auto-insurance.mp3';
+  christineKB[22].clip = 'assets/voice/kb-22-business-insurance.mp3';
+  christineKB[23].clip = 'assets/voice/kb-23-property-insurance.mp3';
+  christineKB[24].clip = 'assets/voice/kb-24-wallet.mp3';
+  christineKB[25].clip = 'assets/voice/kb-25-hour.mp3';
+  christineKB[26].clip = 'assets/voice/kb-26-call-me.mp3';
+  christineKB[27].clip = 'assets/voice/kb-27-quote.mp3';
+  christineKB[28].clip = 'assets/voice/kb-28-how-much.mp3';
+  christineKB[29].clip = 'assets/voice/kb-29-life-insurance.mp3';
+  christineKB[30].clip = 'assets/voice/kb-30-declaration.mp3';
+  christineKB[31].clip = 'assets/voice/kb-31-photo.mp3';
+  askAnswers[0].clip = 'assets/voice/ask-0-photo.mp3';
+  askAnswers[1].clip = 'assets/voice/ask-1-declarations.mp3';
+  askAnswers[2].clip = 'assets/voice/ask-2-long.mp3';
+  askAnswers[3].clip = 'assets/voice/ask-3-after.mp3';
+  askAnswers[4].clip = 'assets/voice/ask-4-call.mp3';
+  askAnswers[5].clip = 'assets/voice/ask-5-cost.mp3';
+  askAnswers[6].clip = 'assets/voice/ask-6-safe.mp3';
+  stepGuide[1].clip = 'assets/voice/step-1.mp3';
+  stepGuide[2].clip = 'assets/voice/step-2.mp3';
+  stepGuide[3].clip = 'assets/voice/step-3.mp3';
+  stepGuide[4].clip = 'assets/voice/step-4.mp3';
+  stepGuide[5].clip = 'assets/voice/step-5.mp3';
+  stepGuide[6].clip = 'assets/voice/step-6.mp3';
+  // Home & Business guides — recorded fresh at a slower, softer pace
+  // (speed 88) in Christine's voice, matching her welcome.
+  homeGuide[2].clip = 'assets/voice/home-2.mp3';
+  homeGuide[3].clip = 'assets/voice/home-3.mp3';
+  homeGuide[4].clip = 'assets/voice/home-4.mp3';
+  homeGuide[5].clip = 'assets/voice/home-5.mp3';
+  homeGuide[6].clip = 'assets/voice/home-6.mp3';
+  bizGuide[2].clip = 'assets/voice/biz-2.mp3';
+  bizGuide[3].clip = 'assets/voice/biz-3.mp3';
+  bizGuide[4].clip = 'assets/voice/biz-4.mp3';
+  bizGuide[5].clip = 'assets/voice/biz-5.mp3';
+  bizGuide[6].clip = 'assets/voice/biz-6.mp3';
+  var VOICE_CLIPS = {
+    greeting: 'assets/voice/chat-greeting.mp3',
+    chatFallback: 'assets/voice/chat-fallback.mp3',
+    chatSubmitted: 'assets/voice/chat-submitted.mp3',
+    askFallback: 'assets/voice/ask-fallback.mp3',
+    validation: 'assets/voice/app-validation.mp3',
+    noInsurance: 'assets/voice/app-noinsurance.mp3',
+    dictate: 'assets/voice/app-dictate.mp3'
+  };
+  var PHOTO_CLIPS = {
+    'License \u2014 front': 'assets/voice/photo-license-front.mp3',
+    'Second driver license \u2014 front': 'assets/voice/photo-second-driver.mp3',
+    'Vehicle registration': 'assets/voice/photo-registration.mp3',
+    'Insurance ID card': 'assets/voice/photo-id-card.mp3',
+    'Declarations page': 'assets/voice/photo-declarations.mp3',
+    'Home \u2014 ID / license front': 'assets/voice/photo-license-front.mp3',
+    'Home \u2014 co-owner ID front': 'assets/voice/photo-second-driver.mp3',
+    'Home \u2014 current insurance declarations page': 'assets/voice/photo-declarations.mp3',
+    'Business \u2014 owner license front': 'assets/voice/photo-license-front.mp3'
+  };
+
+  // ---------- Chat with Christine (on the page itself) ----------
+  var chatPanel = document.getElementById('chatPanel');
+  var chatMsgs = document.getElementById('chatMsgs');
+  var chatInput = document.getElementById('chatInput');
+  var chatFab = document.getElementById('chatFab');
+  var chatStarted = false;
+  function addChatMsg(who, text, entry, clipSrc){
+    var div = document.createElement('div');
+    div.className = 'chat-msg ' + who;
+    var span = document.createElement('span');
+    span.textContent = text;
+    div.appendChild(span);
+    if (who === 'bot'){
+      var actions = document.createElement('div');
+      actions.className = 'msg-actions';
+      // Hear Christine plays Christine's recording of this exact
+      // answer. It is only offered when a recording exists — live
+      // brain replies are written fresh for each visitor, so they
+      // carry no Hear button (and no device voice reads them either).
+      if (clipSrc){
+        var hb = document.createElement('button');
+        hb.type = 'button'; hb.className = 'mini-btn'; hb.textContent = 'Hear Christine';
+        hb.addEventListener('click', function(){ playVoiceAlways(clipSrc); });
+        actions.appendChild(hb);
+      }
+      if (entry && entry.act){
+        var ab = document.createElement('button');
+        ab.type = 'button'; ab.className = 'mini-btn act-btn'; ab.textContent = entry.act.label;
+        (function(act){
+          ab.addEventListener('click', function(){
+            closeChat();
+            if (act.kind === 'app') openApp(act.type);
+            else if (act.kind === 'scroll') warpTo(act.target);
+          });
+        })(entry.act);
+        actions.appendChild(ab);
+      }
+      div.appendChild(actions);
+    }
+    chatMsgs.appendChild(div);
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    return div;
+  }
+  function addThinkingMsg(){
+    var div = document.createElement('div');
+    div.className = 'chat-msg bot thinking';
+    var span = document.createElement('span');
+    span.textContent = 'Christine is thinking';
+    var dots = document.createElement('span');
+    dots.className = 'dots'; dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = '<i></i><i></i><i></i>';
+    div.appendChild(span); div.appendChild(dots);
+    chatMsgs.appendChild(div);
+    chatMsgs.scrollTop = chatMsgs.scrollHeight;
+    return div;
+  }
+  function openChat(prefill, autoSend){
+    chatPanel.hidden = false;
+    chatFab.setAttribute('aria-expanded', 'true');
+    if (!chatStarted){
+      chatStarted = true;
+      addChatMsg('bot', 'Hi, I\u2019m Christine — the live AI assistant for Insurance Universe, from C Dopson Insurance Group. I\u2019m a virtual assistant, not a licensed agent. Ask me to explain any coverage in plain language, like \u201cWhat does comprehensive cover?\u201d or \u201cDo I need workers\u2019 comp?\u201d — or just tell me what you need a quote for, and I\u2019ll start collecting what the agent needs. I can also point you to the right application, our hours, certificates, claims, or the My Insurance wallet. Tap Hear Christine under any answer to hear it out loud.', null, VOICE_CLIPS.greeting);
+    }
+    if (prefill){
+      chatInput.value = prefill;
+      if (autoSend) submitChat();
+    }
+    chatInput.focus({preventScroll:true});
+  }
+  function closeChat(){
+    chatPanel.hidden = true;
+    chatFab.setAttribute('aria-expanded', 'false');
+    stopVoice();
+  }
+  // ---------- Live brain: Christine's AI connection ----------
+  // The page chat and the Ask Christine box in the guided application
+  // both talk first to the Insurance Universe AI brain — the same live
+  // service the quote app uses — which holds a real conversation and
+  // collects the intake. One session id is generated per visit and sent
+  // with every message, so context carries between the chat panel and
+  // the application. If the brain is unreachable, times out, or returns
+  // nothing usable, the built-in knowledge base above answers instead
+  // for that message and the rest of the visit — the chat never goes
+  // silent. The brain never quotes a price or binds coverage; a
+  // licensed agent reviews every quote before it reaches the visitor.
+  var BRAIN_BASE = 'https://insurance-universe-ai-brain.onrender.com';
+  var brainDown = false;
+  var brainBusy = false;
+  var brainSessionId = makeBrainSessionId();
+  var chatStatus = document.getElementById('chatStatus');
+  var chatSendBtn = document.querySelector('#chatForm button[type="submit"]');
+
+  function makeBrainSessionId(){
+    if (window.crypto && typeof window.crypto.randomUUID === 'function'){
+      return 'web-' + window.crypto.randomUUID();
+    }
+    var rand = '';
+    try{
+      var bytes = new Uint8Array(12);
+      window.crypto.getRandomValues(bytes);
+      for (var bi = 0; bi < bytes.length; bi++) rand += ('0' + bytes[bi].toString(16)).slice(-2);
+    }catch(e){
+      rand = Math.floor(Math.random() * 1e12).toString(36) + Date.now().toString(36);
+    }
+    return 'web-' + Date.now().toString(36) + '-' + rand;
+  }
+  function brainFetch(path, payload, timeoutMs){
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = null;
+    if (controller){
+      timer = setTimeout(function(){ try{ controller.abort(); }catch(e){} }, timeoutMs);
+    }
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    if (controller) opts.signal = controller.signal;
+    return fetch(BRAIN_BASE + path, opts).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error('brain ' + res.status);
+      return res.json();
+    }).catch(function(err){
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+  function setBrainBusy(on){
+    brainBusy = !!on;
+    if (chatSendBtn) chatSendBtn.disabled = !!on;
+    chatInput.disabled = !!on;
+    if (!on) chatInput.focus({preventScroll:true});
+  }
+  function setChatStatus(msg){ if (chatStatus) chatStatus.textContent = msg || ''; }
+
+  function submitBrainIntake(intake, surface){
+    var payload = { session_id: brainSessionId };
+    if (intake && typeof intake === 'object') payload.intake = intake;
+    function done(){
+      // A finished intake closes this conversation — any further
+      // messages start a fresh brain session.
+      brainSessionId = makeBrainSessionId();
+    }
+    brainFetch('/submit', payload, 30000).then(done).catch(done);
+    if (surface === 'chat'){
+      addChatMsg('bot', 'Thank you — your information has been sent to the agency. A licensed agent at C Dopson Insurance Group will review it and reach out to you. Agency hours are Monday to Friday, 10 AM to 5 PM — evenings and weekends by appointment.', null, VOICE_CLIPS.chatSubmitted);
+    }
+  }
+  // Shared brain round-trip for both chat surfaces. onReply(text, data)
+  // renders a live answer; onFallback() renders the built-in answer.
+  function askBrain(q, onReply, onFallback){
+    brainFetch('/chat', { session_id: brainSessionId, message: q }, 45000).then(function(data){
+      if (!data || typeof data.reply !== 'string' || !data.reply.trim()){
+        brainDown = true;
+        onFallback();
+        return;
+      }
+      onReply(data.reply, data);
+      if (data.intake_complete) submitBrainIntake(data.intake, 'chat');
+    }).catch(function(){
+      brainDown = true;
+      onFallback();
+    });
+  }
+  var BRAIN_FALLBACK_NOTE = 'Christine\u2019s live connection isn\u2019t available right now — answering from her prepared answers instead.';
+
+  function localChatAnswer(text){
+    var entry = findChristineAnswer(text.toLowerCase());
+    if (entry){
+      addChatMsg('bot', entry.a, entry, entry.clip);
+    } else {
+      addChatMsg('bot', 'That one deserves a licensed agent\u2019s answer rather than my guess. Ask me about a coverage — comprehensive, collision, liability, a deductible, workers\u2019 comp, a BOP — or choose \u201cRequest a callback\u201d in the quote section and a person from C Dopson Insurance Group will call you. You can also email us at theinsurancekings1@gmail.com.', { act: { kind: 'app', type: 'Request a callback', label: 'Request a callback' } }, VOICE_CLIPS.chatFallback);
+    }
+  }
+  function submitChat(){
+    var text = chatInput.value.trim();
+    if (!text || brainBusy) return;
+    addChatMsg('user', text, null);
+    chatInput.value = '';
+    if (brainDown || !window.fetch){ localChatAnswer(text); return; }
+    // If the question matches a coverage in the built-in knowledge
+    // base, keep that entry's action button (application / scroll) on
+    // the live answer too, so the brain's reply still points somewhere.
+    var localEntry = findChristineAnswer(text.toLowerCase());
+    var thinking = addThinkingMsg();
+    setBrainBusy(true);
+    setChatStatus('Christine is thinking…');
+    askBrain(text, function(reply){
+      setBrainBusy(false);
+      setChatStatus('');
+      if (thinking && thinking.parentNode) thinking.parentNode.removeChild(thinking);
+      addChatMsg('bot', reply, localEntry);
+    }, function(){
+      setBrainBusy(false);
+      if (thinking && thinking.parentNode) thinking.parentNode.removeChild(thinking);
+      setChatStatus(BRAIN_FALLBACK_NOTE);
+      localChatAnswer(text);
+    });
+  }
+  document.getElementById('chatForm').addEventListener('submit', function(e){ e.preventDefault(); submitChat(); });
+  document.getElementById('chatClose').addEventListener('click', closeChat);
+  chatFab.addEventListener('click', function(){
+    if (chatPanel.hidden) openChat(); else closeChat();
+  });
+  document.querySelectorAll('[data-open-chat]').forEach(function(b){
+    b.addEventListener('click', function(){ openChat(); });
+  });
+  document.querySelectorAll('.chat-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chatInput.value = chip.textContent.trim();
+      submitChat();
+    });
+  });
+
+  // ---------- Coverage information screens ----------
+  var coverageInfo = {
+    'Business / Commercial': {
+      intro: 'Coverage for contractors, retailers, restaurants, and service businesses — one policy or a full program, compared carrier by carrier before you decide.',
+      covers: ['General liability for customer injuries and damage to other people\u2019s property', 'Commercial property for your building, equipment, inventory, and tools', 'Business owners policies (BOP) that bundle property and liability, often with loss-of-income coverage', 'Workers\u2019 compensation for employees injured on the job', 'Commercial auto for vehicles the business owns or uses'],
+      need: ['Business name, address, and what the business does', 'How it is set up — corporation, LLC, S corporation, partnership, or individual — plus the EIN / Tax ID (Social Security number for a sole proprietor)', 'A front photo of the owner\u2019s driver\u2019s license, showing the owner\u2019s home address', 'Whether you have employees and how many, and whether you carry workers\u2019 comp today', 'Whether the business owns vehicles, the liability limits you want, and whether you want property coverage too', 'Business phone, email, and website']
+    },
+    'Auto': {
+      intro: 'Personal auto insurance for you and every driver in your household — shopped across the carriers we are appointed with, from your real documents.',
+      covers: ['Liability for injuries and property damage you cause to others — Pennsylvania requires it', 'Collision coverage for damage to your own car in a crash', 'Comprehensive coverage for theft, vandalism, fire, hail, and hitting an animal', 'Uninsured and underinsured motorist protection', 'Medical benefits, plus optional rental and roadside coverage'],
+      need: ['A front photo of every driver\u2019s license — front only, no back needed', 'Your current insurance ID card or declarations page, if you have one', 'Year, make, and model of each vehicle, and roughly the miles driven per year']
+    },
+    'Home / Property': {
+      intro: 'Homeowners, renters, landlord, and dwelling-fire policies for homes and rental properties across the Philadelphia area.',
+      covers: ['The dwelling itself and other structures on the property', 'Your personal property — furniture, clothing, electronics', 'Liability if someone is hurt at your home', 'Additional living expenses if a covered loss forces you out during repairs', 'Landlord and lessor\u2019s-risk options for rental properties, including lost rental income'],
+      need: ['A photo of your license or ID showing the home address, plus the address of the home to be insured', 'The year the home was built — how old the house is — plus bedrooms, bathrooms, finished basement or not, and heating type — gas, electric, or oil', 'Roof age and type — shingles, flat, A-frame, or other — when major plumbing was last done, when the electrical system was last updated, plus any current leaks', 'Cooling (central air or window units), handrails on the steps, smokers, and alarm systems and cameras', 'Any prior claims, with the year; a photo of your current policy if you have one, and how it is paid — yourself or through your mortgage', 'Mortgage information if there is one (optional), and any pets — carriers ask specifically about pit bulls, Dobermans, and animals with a bite history']
+    },
+    'Church / Nonprofit': {
+      intro: 'Property and liability programs built for houses of worship and community organizations — the ministries and missions we know firsthand.',
+      covers: ['Property coverage for the building, contents, and equipment', 'General liability for services, events, and ministries', 'Options for volunteers, directors and officers, and church vehicles', 'Coverage shaped around your actual activities — schools, food programs, transportation'],
+      need: ['A photo of your current policy or declarations page, if you have one', 'Building details and a list of your ministries and activities', 'How many vehicles, if any, the church owns or uses']
+    },
+    'Trucking / Commercial Auto': {
+      intro: 'Owner-operators and fleets, including non-emergency medical transportation — filings, certificates, and renewals handled by people who do this daily.',
+      covers: ['Primary liability, with state and federal filings handled for you', 'Physical damage for tractors, trailers, and box trucks', 'Motor truck cargo options', 'Non-emergency medical transportation (NEMT) programs', 'Certificates of insurance issued fast for brokers, facilities, and contracts'],
+      need: ['Your DOT or MC number, if you have one', 'A front photo of every driver\u2019s license', 'A list of vehicles with VINs, plus your current policy if you have one']
+    },
+    'Child Care / Home Care': {
+      intro: 'Specialized liability and property coverage for daycare centers, group homes, and home-care agencies — the people who care for everyone else.',
+      covers: ['General and professional liability written for licensed care', 'Property coverage for your center or home', 'The certificates your licensing and your clients require', 'Workers\u2019 compensation for your caregivers and staff'],
+      need: ['Your license type and licensed capacity', 'Number of employees, for workers\u2019 comp', 'A photo of your current policy or declarations page, if you have one']
+    }
+  };
+  var infoOverlay = document.getElementById('infoOverlay');
+  var infoType = 'Auto';
+  function fillList(id, items){
+    var ul = document.getElementById(id);
+    ul.innerHTML = '';
+    items.forEach(function(t){
+      var li = document.createElement('li');
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+  }
+  function openInfo(type){
+    var data = coverageInfo[type];
+    if (!data) { openApp(type); return; }
+    infoType = type;
+    document.getElementById('infoTitle').textContent = type + ' insurance';
+    document.getElementById('infoIntro').textContent = data.intro;
+    fillList('infoCovers', data.covers);
+    fillList('infoNeed', data.need);
+    document.getElementById('infoStart').textContent = 'Start the ' + type.split(' /')[0].toLowerCase() + ' application →';
+    infoOverlay.hidden = false;
+    infoOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    infoOverlay.scrollTop = 0;
+  }
+  function closeInfo(){
+    infoOverlay.classList.remove('open');
+    infoOverlay.hidden = true;
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-open-info]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); openInfo(el.getAttribute('data-open-info')); });
+  });
+  document.getElementById('infoClose').addEventListener('click', closeInfo);
+  infoOverlay.addEventListener('click', function(e){ if (e.target === infoOverlay) closeInfo(); });
+  document.getElementById('infoStart').addEventListener('click', function(){ closeInfo(); openApp(infoType); });
+  document.getElementById('infoAsk').addEventListener('click', function(){
+    var t = infoType;
+    closeInfo();
+    openChat('Tell me about ' + t + ' insurance', true);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (!infoOverlay.hidden) closeInfo();
+    if (!chatPanel.hidden) closeChat();
+  });
+
+  // Motion toggle
+  var toggle = document.getElementById('motionToggle');
+  toggle.addEventListener('click', function(){
+    paused = !paused;
+    document.body.classList.toggle('motion-paused', paused);
+    toggle.textContent = paused ? 'Resume the stars' : 'Pause the stars';
+    toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    if (paused){ if (raf) cancelAnimationFrame(raf); raf = null; drawStatic(); }
+    else { start(); }
+  });
+
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden){ if (raf) cancelAnimationFrame(raf); raf = null; }
+    else if (!paused){ start(); }
+  });
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){ resize(); if (paused || reduceMotion) drawStatic(); }, 160);
+  });
+
+  resize();
+  start();
+})();
+</script>
+</body>
+</html>
